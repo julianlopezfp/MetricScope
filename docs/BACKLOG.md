@@ -17,18 +17,18 @@ No hay fechas comprometidas. El alcance funcional de referencia está en [MVP.md
 
 | ID | Tarea | Hito | Dependencias |
 |---|---|---|---|
-| [MS-01](tasks/MS-01.md) | Publicar especificación y límites del MVP | M0 | Ninguna |
-| [MS-02](tasks/MS-02.md) | Documentar contrato CSV y catálogo de errores | M0 | MS-01 |
-| [MS-03](tasks/MS-03.md) | Diseñar datos sintéticos y resultados de referencia | M0 | MS-02 |
-| [MS-04](tasks/MS-04.md) | Documentar arquitectura y flujo de pantalla | M0 | MS-01, MS-02 |
-| [MS-05](tasks/MS-05.md) | Validar archivos de pedidos | M1 | MS-02, MS-04 |
-| [MS-06](tasks/MS-06.md) | Evaluar una definición por pedido | M1 | MS-03, MS-05 |
-| [MS-07](tasks/MS-07.md) | Reconciliar definiciones sin doble conteo | M1 | MS-06 |
-| [MS-08](tasks/MS-08.md) | Verificar invariantes y casos límite automáticamente | M1 | MS-07 |
-| [MS-09](tasks/MS-09.md) | Crear carga y configuración de comparación | M2 | MS-04, MS-05 |
-| [MS-10](tasks/MS-10.md) | Mostrar resultados y evidencia por pedido | M2 | MS-07, MS-09 |
-| [MS-11](tasks/MS-11.md) | Exportar una comparación reproducible | M2 | MS-10 |
-| [MS-12](tasks/MS-12.md) | Preparar y publicar la versión inicial | M3 | MS-08, MS-11 |
+| [MS-01](tasks/MS-01.md) · [#1](https://github.com/julianlopezfp/MetricScope/issues/1) | Publicar especificación y límites del MVP | M0 | Ninguna |
+| [MS-02](tasks/MS-02.md) · [#2](https://github.com/julianlopezfp/MetricScope/issues/2) | Documentar contrato CSV y catálogo de errores | M0 | MS-01 |
+| [MS-03](tasks/MS-03.md) · [#3](https://github.com/julianlopezfp/MetricScope/issues/3) | Diseñar datos sintéticos y resultados de referencia | M0 | MS-02 |
+| [MS-04](tasks/MS-04.md) · [#4](https://github.com/julianlopezfp/MetricScope/issues/4) | Documentar arquitectura y flujo de pantalla | M0 | MS-01, MS-02 |
+| [MS-05](tasks/MS-05.md) · [#5](https://github.com/julianlopezfp/MetricScope/issues/5) | Validar archivos de pedidos | M1 | MS-02, MS-04 |
+| [MS-06](tasks/MS-06.md) · [#6](https://github.com/julianlopezfp/MetricScope/issues/6) | Evaluar una definición por pedido | M1 | MS-03, MS-05 |
+| [MS-07](tasks/MS-07.md) · [#7](https://github.com/julianlopezfp/MetricScope/issues/7) | Reconciliar definiciones sin doble conteo | M1 | MS-06 |
+| [MS-08](tasks/MS-08.md) · [#8](https://github.com/julianlopezfp/MetricScope/issues/8) | Verificar invariantes y casos límite automáticamente | M1 | MS-07 |
+| [MS-09](tasks/MS-09.md) · [#9](https://github.com/julianlopezfp/MetricScope/issues/9) | Crear carga y configuración de comparación | M2 | MS-04, MS-05 |
+| [MS-10](tasks/MS-10.md) · [#10](https://github.com/julianlopezfp/MetricScope/issues/10) | Mostrar resultados y evidencia por pedido | M2 | MS-07, MS-09 |
+| [MS-11](tasks/MS-11.md) · [#11](https://github.com/julianlopezfp/MetricScope/issues/11) | Exportar una comparación reproducible | M2 | MS-10 |
+| [MS-12](tasks/MS-12.md) · [#12](https://github.com/julianlopezfp/MetricScope/issues/12) | Preparar y publicar la versión inicial | M3 | MS-08, MS-11 |
 
 ## Orden de trabajo
 
@@ -46,7 +46,7 @@ Comenzar por MS-01 → MS-02. Después pueden prepararse MS-03 y MS-04. El motor
 
 Cada archivo de [tasks/](tasks/README.md) es el cuerpo de una issue y su encabezado es el título propuesto. Crear los hitos y etiquetas sugeridos, y relacionar dependencias usando los números reales asignados por GitHub. Los enlaces relativos son navegables en el repositorio; al pegar el cuerpo en una issue conviene reemplazarlos por enlaces absolutos a los archivos del repositorio.
 
-Estos documentos no crean issues, hitos ni publicaciones automáticamente.
+Los cuatro hitos y las doce issues ya están creados. Consulta los enlaces en el índice de tareas. Todas las issues permanecen abiertas; no se ha iniciado la implementación.
 
 ## Comunicación del progreso
 

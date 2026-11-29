@@ -22,6 +22,8 @@ El sistema también deberá mostrar entradas desde otros periodos, motivos solap
 - [Backlog y fases](docs/BACKLOG.md): tareas, dependencias y definición de terminado.
 - [Tareas listas para trasladar a GitHub Issues](docs/tasks/README.md): un Markdown por tarea.
 
+- [Plan de publicaciones](docs/comunicacion/README.md): cadencia, temas, evidencia y relación con hitos e issues.
+
 ## Alcance inicial
 
 - CSV local con una fila por pedido y datos sintéticos de demostración.

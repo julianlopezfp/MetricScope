@@ -52,6 +52,8 @@ Los cuatro hitos y las doce issues ya están creados. Consulta los enlaces en el
 
 Compartir aprendizajes y evidencia al cerrar hitos: alcance y decisiones (M0), cálculo sin doble conteo (M1), exploración completa (M2) y demo reproducible (M3). Las publicaciones en LinkedIn son opcionales y no bloquean el desarrollo. No presentar capacidades previstas como implementadas.
 
+El [plan de publicaciones](comunicacion/README.md) relaciona cada avance publicable con los hitos y las issues. Incluye una revisión semanal orientativa y una revisión al cierre de cada hito; ninguna publicación bloquea el cierre técnico.
+
 ## Después del MVP
 
 Validar con posibles usuarios la frecuencia del problema, el trabajo que ahorra y los límites de la experiencia. Registrar observaciones antes de decidir ampliaciones. No se incluyen compromisos de nuevas funcionalidades en esta versión.

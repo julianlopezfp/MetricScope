@@ -1,0 +1,56 @@
+# MetricScope
+
+Compara dos definiciones de una métrica sobre los mismos datos y explica sus diferencias con trazabilidad por pedido.
+
+**Estado: especificación del MVP y planificación. Todavía no hay una aplicación ejecutable.**
+
+## El problema
+
+Dos equipos pueden publicar cifras diferentes de pedidos porque utilizan fechas, políticas de devolución o criterios de atribución distintos. MetricScope busca hacer explícitas esas reglas y mostrar las operaciones que explican la discrepancia.
+
+El MVP comparará recuentos de pedidos por fecha de compra o entrega, tratamiento de devoluciones completas y atribución por canal o tienda. Cada discrepancia podrá consultarse hasta llegar a los pedidos que la componen, sin contarlos dos veces.
+
+## Ejemplo previsto
+
+Sobre una misma instantánea, una definición cuenta 120 pedidos comprados en el periodo. Otra cuenta 103 pedidos entregados y no devueltos: 12 pedidos salen por devolución y 5 por estar pendientes. Son datos ilustrativos, no resultados de una implementación existente.
+
+El sistema también deberá mostrar entradas desde otros periodos, motivos solapados y reasignaciones de categoría que no alteran el total global.
+
+## Documentación
+
+- [Especificación del MVP](docs/MVP.md): reglas, contrato de datos, cálculo y escenarios de aceptación.
+- [Backlog y fases](docs/BACKLOG.md): tareas, dependencias y definición de terminado.
+- [Tareas listas para trasladar a GitHub Issues](docs/tasks/README.md): un Markdown por tarea.
+
+## Alcance inicial
+
+- CSV local con una fila por pedido y datos sintéticos de demostración.
+- Dos definiciones sobre el mismo archivo, corte y periodo.
+- Aportaciones 0/1 por pedido y explicación de entradas y salidas.
+- Comparación por canal o tienda de recogida.
+- Exploración del detalle y exportación reproducible.
+
+Quedan fuera importes, ratios, devoluciones parciales, conectores, SQL libre, IA, autenticación y reconstrucción histórica.
+
+## Plan de entregas
+
+1. **M0 · Contrato del producto:** especificación, datos de referencia y decisiones de diseño.
+2. **M1 · Motor verificable:** validación, evaluación y reconciliación.
+3. **M2 · Flujo completo:** configuración, exploración y exportación.
+4. **M3 · MVP público:** documentación, demo y versión reproducible.
+
+No se han fijado tecnologías ni fechas de entrega. Las tareas de implementación están planificadas, no iniciadas.
+
+## Posicionamiento
+
+MetricScope es un proyecto de portfolio técnico. Explora una experiencia especializada de reconciliación de definiciones; su novedad y oportunidad comercial no están validadas.
+
+Existen herramientas relacionadas: [MetricFlow](https://docs.getdbt.com/docs/build/about-metricflow), [Datafold](https://www.datafold.com/data-diff/), [Recce](https://docs.reccehq.com/what-you-can-explore/data-diffing/) y [SQLMesh](https://sqlmesh.readthedocs.io/en/stable/guides/tablediff/). La hipótesis del proyecto es que reglas legibles, grupos excluyentes y evidencia por pedido pueden facilitar la explicación entre equipos. No se afirma exclusividad frente a esos productos.
+
+## Desarrollo público
+
+Los avances se documentarán mediante tareas, decisiones y entregas verificables. Los hitos podrán compartirse en LinkedIn enlazando a evidencia del repositorio. No se utilizarán datos privados en ejemplos o demostraciones.
+
+## Licencia
+
+Pendiente de elección antes de publicar la primera versión del MVP. Este repositorio todavía no declara una licencia de uso.

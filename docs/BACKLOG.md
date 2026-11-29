@@ -1,0 +1,57 @@
+# Backlog y fases
+
+Estado inicial: todas las tareas pendientes. Las referencias MS-01 a MS-12 son identificadores de planificación, no números de GitHub Issues.
+
+## Hitos
+
+| Hito | Entrega | Condición de cierre |
+|---|---|---|
+| M0 · Contrato del producto | MS-01 a MS-04 | Reglas revisadas, datos de referencia y decisiones documentadas. |
+| M1 · Motor verificable | MS-05 a MS-08 | Cálculo independiente de la interfaz y escenarios verificados automáticamente. |
+| M2 · Flujo completo | MS-09 a MS-11 | Cargar, configurar, explorar y exportar de principio a fin. |
+| M3 · MVP público | MS-12 | Demo reproducible, documentación y versión publicada. |
+
+No hay fechas comprometidas. El alcance funcional de referencia está en [MVP.md](MVP.md). La programación corresponde a fases futuras; preparar estos documentos no inicia esas tareas.
+
+## Tareas
+
+| ID | Tarea | Hito | Dependencias |
+|---|---|---|---|
+| [MS-01](tasks/MS-01.md) | Publicar especificación y límites del MVP | M0 | Ninguna |
+| [MS-02](tasks/MS-02.md) | Documentar contrato CSV y catálogo de errores | M0 | MS-01 |
+| [MS-03](tasks/MS-03.md) | Diseñar datos sintéticos y resultados de referencia | M0 | MS-02 |
+| [MS-04](tasks/MS-04.md) | Documentar arquitectura y flujo de pantalla | M0 | MS-01, MS-02 |
+| [MS-05](tasks/MS-05.md) | Validar archivos de pedidos | M1 | MS-02, MS-04 |
+| [MS-06](tasks/MS-06.md) | Evaluar una definición por pedido | M1 | MS-03, MS-05 |
+| [MS-07](tasks/MS-07.md) | Reconciliar definiciones sin doble conteo | M1 | MS-06 |
+| [MS-08](tasks/MS-08.md) | Verificar invariantes y casos límite automáticamente | M1 | MS-07 |
+| [MS-09](tasks/MS-09.md) | Crear carga y configuración de comparación | M2 | MS-04, MS-05 |
+| [MS-10](tasks/MS-10.md) | Mostrar resultados y evidencia por pedido | M2 | MS-07, MS-09 |
+| [MS-11](tasks/MS-11.md) | Exportar una comparación reproducible | M2 | MS-10 |
+| [MS-12](tasks/MS-12.md) | Preparar y publicar la versión inicial | M3 | MS-08, MS-11 |
+
+## Orden de trabajo
+
+Comenzar por MS-01 → MS-02. Después pueden prepararse MS-03 y MS-04. El motor sigue MS-05 → MS-06 → MS-07 → MS-08. La interfaz MS-09 necesita MS-04 y MS-05; integrar MS-10 cuando esté disponible MS-07. Completar exportación y revisión de versión al final.
+
+## Definición común de terminado
+
+- Todos los criterios de aceptación están satisfechos con evidencia revisable.
+- La documentación afectada refleja el comportamiento final.
+- Los cambios de cálculo tienen comprobaciones significativas contra resultados independientes.
+- Los cambios de interfaz se revisan en su flujo principal y estados relevantes.
+- No se incorporan requisitos fuera de alcance sin actualizar especificación, escenarios y tareas.
+
+## Traslado a GitHub
+
+Cada archivo de [tasks/](tasks/README.md) es el cuerpo de una issue y su encabezado es el título propuesto. Crear los hitos y etiquetas sugeridos, y relacionar dependencias usando los números reales asignados por GitHub. Los enlaces relativos son navegables en el repositorio; al pegar el cuerpo en una issue conviene reemplazarlos por enlaces absolutos a los archivos del repositorio.
+
+Estos documentos no crean issues, hitos ni publicaciones automáticamente.
+
+## Comunicación del progreso
+
+Compartir aprendizajes y evidencia al cerrar hitos: alcance y decisiones (M0), cálculo sin doble conteo (M1), exploración completa (M2) y demo reproducible (M3). Las publicaciones en LinkedIn son opcionales y no bloquean el desarrollo. No presentar capacidades previstas como implementadas.
+
+## Después del MVP
+
+Validar con posibles usuarios la frecuencia del problema, el trabajo que ahorra y los límites de la experiencia. Registrar observaciones antes de decidir ampliaciones. No se incluyen compromisos de nuevas funcionalidades en esta versión.

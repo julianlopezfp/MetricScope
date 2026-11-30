@@ -1,6 +1,6 @@
 # Especificación del MVP
 
-Versión de la especificación: 0.2. Fecha de revisión: 2026-11-30.
+Versión de la especificación: 0.3. Fecha de revisión: 2026-11-30.
 
 Estado: alcance de producto definido para planificación; implementación no iniciada. Las decisiones técnicas se documentarán en MS-04.
 
@@ -52,6 +52,8 @@ Un identificador de tienda puede estar informado antes de la recogida como tiend
 
 ## 3. Contrato de datos
 
+Contrato detallado: [Contrato CSV](datos/CONTRATO-CSV.md), [catálogo de errores](datos/ERRORES.md) y [ejemplos con resultados esperados](datos/ejemplos/README.md). Estos documentos detallan esta sección; no constituyen una implementación.
+
 Un CSV representa el estado conocido de los pedidos en una fecha de corte declarada por quien lo carga. La fecha de corte se registra fuera del archivo y se aplica a A y B.
 
 | Campo | Obligatorio | Regla |
@@ -72,6 +74,7 @@ Un CSV representa el estado conocido de los pedidos en una fecha de corte declar
 - Solo un campo vacío representa ausencia. Los textos `null`, `NULL` o `N/A` no son marcadores de ausencia.
 - Se rechazan espacios al principio o final de identificadores, canales y fechas; no se normalizan silenciosamente.
 - Los identificadores conservan ceros iniciales y distinguen mayúsculas de minúsculas.
+- Se admiten LF y CRLF, con terminación final opcional. Los registros vacíos intermedios se rechazan. Las reglas completas de comillas, cabeceras e identidad están en el contrato detallado.
 - Un archivo sin pedidos se rechaza con un error de archivo vacío. Un archivo válido puede producir cero pedidos dentro del periodo.
 
 ### Validaciones bloqueantes
@@ -236,5 +239,6 @@ Revisión documental realizada el 2026-11-30. Completar MS-01 significa cerrar l
 |---|---|---|
 | 0.1 | 2026-11-29 | Especificación inicial y escenarios S01–S10. |
 | 0.2 | 2026-11-30 | Revisión MS-01: glosario, resultado observable, universo admitido, valores iniciales, fechas límite y escenarios S11–S14. No añade nuevas familias de métricas o funcionalidades. |
+| 0.3 | 2026-11-30 | MS-02: contrato CSV 0.1, catálogo de errores y ejemplos documentales. Precisa registros vacíos, UTF-8, valores literales, localización y precedencia de errores, sin implementar validación. |
 
 Los cambios posteriores deben registrar motivo, secciones y escenarios afectados, y actualizar las tareas relacionadas antes de implementarse. Una ampliación de alcance requiere una decisión explícita, no queda aprobada por este registro.

@@ -1,0 +1,5 @@
+order_id,purchased_on,fulfilled_on,fully_returned_on,purchase_channel,fulfillment_store_id
+001,2026-11-01,2026-11-02,,"web, España","Tienda ""Centro"""
+1,2026-11-01,,,Online,""
+A,2026-11-02,,,N/A,null
+a,2026-11-02,,,online,

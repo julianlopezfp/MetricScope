@@ -1,12 +1,29 @@
 # Especificación del MVP
 
-Versión de la especificación: 0.1. Fecha: 2026-11-29.
+Versión de la especificación: 0.2. Fecha de revisión: 2026-11-30.
 
 Estado: alcance de producto definido para planificación; implementación no iniciada. Las decisiones técnicas se documentarán en MS-04.
 
 ## 1. Objetivo y usuario
 
 Permitir que una persona que trabaja con datos explique por qué dos definiciones de un recuento de pedidos producen resultados diferentes sobre la misma instantánea. El sistema expone reglas y evidencia; no decide cuál política de negocio es correcta.
+
+### Problema y resultado observable
+
+El usuario dispone del detalle de pedidos y dos políticas que hoy contrasta manualmente. Tiene éxito cuando puede justificar la diferencia neta y sus movimientos compensados mediante identificadores concretos, y repetir el resultado con el mismo archivo, reglas y versión del motor. El MVP no descubre políticas a partir de dos totales agregados.
+
+### Glosario
+
+| Término | Significado en el MVP |
+|---|---|
+| Instantánea | Archivo con el estado conocido al cierre de una fecha de corte declarada. |
+| Periodo | Intervalo inclusivo que se aplica a la fecha elegida por cada definición. |
+| Corte | Última fecha de eventos admitida; no es una fecha de extracción verificada por el sistema. |
+| Definición | Fecha de inclusión, política de devolución y atribución; su nombre no cambia el cálculo. |
+| Aportación | Valor 0 o 1 de un pedido bajo una definición. |
+| Entrada / salida | Pedido solo en B / solo en A; la dirección siempre es de A hacia B. |
+| Traslado | Cambio de categoría de un pedido incluido en ambas definiciones. |
+| Motivo | Condición cuyo cumplimiento difiere entre A y B; no una causa comercial inferida. |
 
 ### Flujo principal
 
@@ -24,6 +41,14 @@ Una fila representa un pedido completo con identidad única. Cada definición ap
 Incluye fechas de compra y entrega/recogida, devoluciones completas y atribución por canal o tienda de recogida.
 
 Excluye devoluciones parciales, cancelaciones como regla propia, importes, ratios, divisas, calendarios fiscales, imputación de devoluciones a otra tienda, repartos porcentuales, SQL libre, IA, conectores, autenticación, colaboración y almacenamiento histórico.
+
+### Universo admitido y preparación previa
+
+El CSV debe representar pedidos con una única fecha de compra y una única entrega completa. Una compra puede estar pendiente. Las entregas parciales, los pedidos divididos y las devoluciones parciales requieren preparación fuera de MetricScope y quedan fuera de la demostración del MVP. No se agregan automáticamente líneas o eventos.
+
+Los pedidos cancelados deben quedar fuera del archivo preparado: el esquema no permite identificarlos y la aplicación no puede detectarlos. No se debe representar una cancelación como entrega pendiente para obtener una supuesta métrica contable.
+
+Un identificador de tienda puede estar informado antes de la recogida como tienda asignada. No acredita que se haya completado la entrega: solo lo hace `fulfilled_on`. El campo vacío conserva el significado de ausencia de tienda aplicable o informada.
 
 ## 3. Contrato de datos
 
@@ -76,7 +101,9 @@ No filtra primero por fecha de compra. Evalúa ambas definiciones sobre todas la
 | Devoluciones completas | Incluir / excluir las conocidas al corte. |
 | Atribución | Canal de compra / tienda de recogida. |
 
-El periodo y el corte son comunes. Los extremos del periodo son inclusivos.
+El periodo y el corte son comunes y deben ser fechas válidas en el mismo formato que los eventos. Los extremos del periodo son inclusivos. Se permite un periodo de un solo día. Compra, entrega y devolución pueden coincidir en una fecha; no se infiere su orden dentro del día. Un evento en la propia fecha de corte está admitido.
+
+Al abrir una comparación, ambas definiciones parten de compra, incluir devoluciones y canal de compra; solo difieren sus nombres A/B. No se elige un periodo o corte sin intervención del usuario. La demostración puede precargarlos mostrando explícitamente los valores. Se admiten nombres iguales y siempre se conserva el identificador A/B para distinguir las definiciones.
 
 Un pedido pendiente no cumple una definición basada en entrega. No se añade otra opción independiente de pendientes.
 
@@ -146,7 +173,7 @@ No se promete persistencia entre sesiones. El comportamiento de carga, descarga 
 
 ## 7. Escenarios de aceptación
 
-Periodo de referencia: 2026-11-01 a 2026-11-30. Corte de referencia: 2026-12-10. Cada escenario usa un conjunto independiente salvo que se indique lo contrario.
+Periodo de referencia: 2026-11-01 a 2026-11-30. Corte de referencia: 2026-12-10. Cada escenario usa un conjunto independiente salvo que se indique lo contrario. Salvo cambios expresos en la fila, A y B utilizan fecha de compra, incluyen devoluciones y atribuyen al canal. Todos los campos obligatorios están informados con identificadores únicos y valores válidos. Estos resultados son referencias documentales; todavía no son resultados ejecutados contra software.
 
 | ID | Caso | Resultado esperado |
 |---|---|---|
@@ -161,6 +188,17 @@ Periodo de referencia: 2026-11-01 a 2026-11-30. Corte de referencia: 2026-12-10.
 | S09 | Pedido incluido sin tienda de recogida. | Atribución por tienda bajo Sin tienda de recogida; conserva aportación 1. |
 | S10 | Datos válidos sin pedidos que cumplan las definiciones en el periodo. | Totales cero y estado comprensible; no se confunde con archivo inválido. |
 
+### Casos complementarios de frontera
+
+Estos casos forman parte de la verificación futura de MS-03 y MS-08, además de S01–S10.
+
+| ID | Caso | Resultado esperado |
+|---|---|---|
+| S11 | Tres pedidos sin devolución comprados el 2026-10-31, 2026-11-01 y 2026-11-30; definiciones por defecto. | A=B=2; se incluyen ambos extremos, no el día anterior. |
+| S12 | Compra y entrega el 2026-11-30; devolución el corte 2026-12-10. A incluye, B excluye. | Archivo válido; A=1, B=0, salida por devolución. Una devolución 2026-12-11 se rechaza, no se ignora. |
+| S13 | Compra 2026-10-30, entrega 2026-11-02, devolución 2026-11-03. A compra/incluir; B entrega/excluir. | A=B=0, en ninguno; difieren ambas condiciones, pero no se registra entrada, salida ni grupo de discrepancia. |
+| S14 | Compra y entrega el 2026-11-01. Periodo de un día 2026-11-01; solo cambian los nombres de A/B. | A=B=1; el periodo de un día y los nombres iguales son válidos y no cambian aportaciones. |
+
 ## 8. Definición de MVP terminado
 
 Todos los escenarios y las invariantes están verificados; el flujo completo permite cargar, comparar, explorar y exportar; otra persona reproduce la demo siguiendo el README. La versión tiene documentación, licencia elegida y limitaciones visibles.
@@ -170,3 +208,33 @@ Todos los escenarios y las invariantes están verificados; el flujo completo per
 La utilidad comercial y la diferenciación no están validadas. Se contrastarán posteriormente con posibles usuarios. No se afirmará que las capacidades son únicas.
 
 Pendientes técnicos: arquitectura, tecnologías, límites operativos del archivo, identificador de versión, ejecución de demo y política de tratamiento de datos. MS-04 debe resolverlos antes de construir el flujo. Cualquier cambio funcional actualiza esta especificación y los escenarios afectados.
+
+
+## 10. Revisión MS-01 y trazabilidad
+
+Revisión documental realizada el 2026-11-30. Completar MS-01 significa cerrar la especificación como referencia del trabajo posterior; no significa haber implementado o probado el producto.
+
+| Criterio de MS-01 | Evidencia | Resultado de la revisión |
+|---|---|---|
+| Usuario, problema, flujo, alcance y exclusiones | Secciones 1–2 y flujo principal. | Documentado, incluido el universo de pedidos admitido. |
+| Corte, periodo, granularidad, categorías y ausencias | Glosario y secciones 2–5. | Definidos; fronteras inclusivas y limitaciones de completitud explícitas. |
+| S01–S10 e invariantes | Secciones 5 y 7. | Referencias manuales revisadas; añadidos S11–S14. Verificación ejecutable pendiente de MS-03/MS-08. |
+| Diferenciación comercial como hipótesis | Sección 9 y posicionamiento del README. | No se afirma novedad ni validación comercial. |
+| Coherencia con backlog y registro de cambios | Sección 9, esta sección y BACKLOG.md. | Responsabilidades posteriores asignadas sin iniciar implementación. |
+
+### Revisión del backlog
+
+- MS-02 detalla ejemplos de CSV y catálogo de errores dentro del contrato aquí fijado.
+- MS-03 prepara datos y resultados manuales para S01–S14; MS-08 verifica los mismos escenarios y las invariantes cuando exista motor.
+- MS-04 resuelve tecnologías, límites operativos, tratamiento de datos y diseño. Esas decisiones técnicas no se presentan como resueltas por MS-01.
+- MS-05–MS-07 implementan las reglas; MS-09–MS-11 construyen el flujo y la exportación; MS-12 verifica la entrega pública.
+- La revisión editorial es opcional; esta tarea no autoriza otra publicación en LinkedIn.
+
+### Registro de cambios
+
+| Versión | Fecha | Cambio y efecto |
+|---|---|---|
+| 0.1 | 2026-11-29 | Especificación inicial y escenarios S01–S10. |
+| 0.2 | 2026-11-30 | Revisión MS-01: glosario, resultado observable, universo admitido, valores iniciales, fechas límite y escenarios S11–S14. No añade nuevas familias de métricas o funcionalidades. |
+
+Los cambios posteriores deben registrar motivo, secciones y escenarios afectados, y actualizar las tareas relacionadas antes de implementarse. Una ampliación de alcance requiere una decisión explícita, no queda aprobada por este registro.

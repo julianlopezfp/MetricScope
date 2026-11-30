@@ -1,6 +1,6 @@
 # Backlog y fases
 
-Estado inicial: todas las tareas pendientes. Las referencias MS-01 a MS-12 son identificadores de planificación, no números de GitHub Issues.
+Estado a 2026-11-30: MS-01 completada mediante revisión documental; MS-02 a MS-12 pendientes. Las referencias MS-01 a MS-12 son identificadores de planificación, no números de GitHub Issues.
 
 ## Hitos
 
@@ -30,6 +30,8 @@ No hay fechas comprometidas. El alcance funcional de referencia está en [MVP.md
 | [MS-11](tasks/MS-11.md) · [#11](https://github.com/julianlopezfp/MetricScope/issues/11) | Exportar una comparación reproducible | M2 | MS-10 |
 | [MS-12](tasks/MS-12.md) · [#12](https://github.com/julianlopezfp/MetricScope/issues/12) | Preparar y publicar la versión inicial | M3 | MS-08, MS-11 |
 
+Los escenarios S01–S14 de la especificación 0.2 son la referencia para MS-03 y MS-08. Las menciones iniciales a S01–S10 en las tareas son un mínimo, no excluyen los casos complementarios.
+
 ## Orden de trabajo
 
 Comenzar por MS-01 → MS-02. Después pueden prepararse MS-03 y MS-04. El motor sigue MS-05 → MS-06 → MS-07 → MS-08. La interfaz MS-09 necesita MS-04 y MS-05; integrar MS-10 cuando esté disponible MS-07. Completar exportación y revisión de versión al final.
@@ -46,7 +48,7 @@ Comenzar por MS-01 → MS-02. Después pueden prepararse MS-03 y MS-04. El motor
 
 Cada archivo de [tasks/](tasks/README.md) es el cuerpo de una issue y su encabezado es el título propuesto. Crear los hitos y etiquetas sugeridos, y relacionar dependencias usando los números reales asignados por GitHub. Los enlaces relativos son navegables en el repositorio; al pegar el cuerpo en una issue conviene reemplazarlos por enlaces absolutos a los archivos del repositorio.
 
-Los cuatro hitos y las doce issues ya están creados. Consulta los enlaces en el índice de tareas. Todas las issues permanecen abiertas; no se ha iniciado la implementación.
+Los cuatro hitos y las doce issues ya están creados. Consulta los enlaces en el índice de tareas. MS-01 tiene evidencia de revisión en la sección 10 de la especificación; el resto del trabajo permanece pendiente. No se ha iniciado la implementación.
 
 ## Comunicación del progreso
 

@@ -73,3 +73,5 @@ Aplicar cada variante por separado; el CSV sigue siendo válido. Si no se indica
 - Conservar el número de registro lógico frente a saltos de línea dentro de comillas.
 
 Se comprobó la lectura estructural de los válidos con el lector CSV estándar y se revisaron las expectativas contra el contrato. No se ha implementado el validador de MetricScope. El archivo invalid-utf8.csv contiene intencionadamente un byte no UTF-8; el resto son UTF-8, incluidos los ejemplos con sintaxis CSV inválida.
+
+Los CSV conservan sus bytes mediante `.gitattributes` para que Git no transforme CRLF o los ejemplos de codificación al clonar. No cambiar estos archivos con conversiones automáticas de formato.

@@ -1,8 +1,8 @@
 # Especificación del MVP
 
-Versión de la especificación: 0.3. Fecha de revisión: 2026-11-30.
+Versión de la especificación: 0.4. Fecha de revisión: 2026-12-01.
 
-Estado: alcance de producto definido para planificación; implementación no iniciada. Las decisiones técnicas se documentarán en MS-04.
+Estado: alcance de producto definido para planificación; implementación no iniciada. Las decisiones técnicas de MS-04 están en [arquitectura](arquitectura/README.md); su implementación está pendiente.
 
 ## 1. Objetivo y usuario
 
@@ -172,11 +172,11 @@ Debe distinguir errores, cero pedidos en el periodo y ausencia de diferencias. U
 
 Exportación prevista: detalle CSV y configuración JSON con versión del esquema, versión del motor, corte, periodo, definiciones y huella del contenido del archivo. La huella identifica bytes, no equivalencia semántica. El archivo original es necesario para reproducir el resultado; no se reconstruye a partir de la huella. La versión del motor se incorporará cuando exista una implementación.
 
-No se promete persistencia entre sesiones. El comportamiento de carga, descarga y tratamiento de datos se decidirá y documentará en MS-04.
+El diseño de MS-04 establece procesamiento en memoria en el navegador, sin persistencia entre sesiones. La [política de datos, límites y exportación](arquitectura/DATOS-Y-EXPORTACION.md) fija las descargas, versiones y SHA-256; su comportamiento aún debe implementarse y verificarse.
 
 ## 7. Escenarios de aceptación
 
-Los [datos sintéticos y resultados esperados S01–S14](datos/escenarios/README.md) se prepararon en MS-03 (2026-12-01). Incluyen variantes inválidas sin totales y una revisión razonada independiente de un motor. No cambian las reglas de esta especificación 0.3.
+Los [datos sintéticos y resultados esperados S01–S14](datos/escenarios/README.md) se prepararon en MS-03 (2026-12-01). Incluyen variantes inválidas sin totales y una revisión razonada independiente de un motor. Sus reglas de cálculo siguen vigentes; la revisión 0.4 añade decisiones técnicas, sin cambiar estas expectativas.
 
 Periodo de referencia: 2026-11-01 a 2026-11-30. Corte de referencia: 2026-12-10. Cada escenario usa un conjunto independiente salvo que se indique lo contrario. Salvo cambios expresos en la fila, A y B utilizan fecha de compra, incluyen devoluciones y atribuyen al canal. Todos los campos obligatorios están informados con identificadores únicos y valores válidos. Estos resultados son referencias documentales; todavía no son resultados ejecutados contra software.
 
@@ -212,7 +212,7 @@ Todos los escenarios y las invariantes están verificados; el flujo completo per
 
 La utilidad comercial y la diferenciación no están validadas. Se contrastarán posteriormente con posibles usuarios. No se afirmará que las capacidades son únicas.
 
-Pendientes técnicos: arquitectura, tecnologías, límites operativos del archivo, identificador de versión, ejecución de demo y política de tratamiento de datos. MS-04 debe resolverlos antes de construir el flujo. Cualquier cambio funcional actualiza esta especificación y los escenarios afectados.
+MS-04 ha documentado arquitectura, tecnologías, límites, identidad de versión, ejecución de demo y política de datos. Quedan pendientes instalar y fijar versiones concretas de dependencias, implementar y medir el comportamiento y verificar compatibilidad y tratamiento de datos antes de publicar la demo. Cualquier cambio funcional actualiza esta especificación y los escenarios afectados.
 
 
 ## 10. Revisión MS-01 y trazabilidad
@@ -242,5 +242,6 @@ Revisión documental realizada el 2026-11-30. Completar MS-01 significa cerrar l
 | 0.1 | 2026-11-29 | Especificación inicial y escenarios S01–S10. |
 | 0.2 | 2026-11-30 | Revisión MS-01: glosario, resultado observable, universo admitido, valores iniciales, fechas límite y escenarios S11–S14. No añade nuevas familias de métricas o funcionalidades. |
 | 0.3 | 2026-11-30 | MS-02: contrato CSV 0.1, catálogo de errores y ejemplos documentales. Precisa registros vacíos, UTF-8, valores literales, localización y precedencia de errores, sin implementar validación. |
+| 0.4 | 2026-12-01 | MS-04: arquitectura, decisiones tecnológicas, flujo, límites, procesamiento local y formatos de exportación. No cambia las aportaciones esperadas de S01–S14. |
 
 Los cambios posteriores deben registrar motivo, secciones y escenarios afectados, y actualizar las tareas relacionadas antes de implementarse. Una ampliación de alcance requiere una decisión explícita, no queda aprobada por este registro.

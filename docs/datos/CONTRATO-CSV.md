@@ -1,6 +1,6 @@
 # Contrato CSV de pedidos
 
-Versión del contrato: 0.1. Revisión: 2026-11-30. Referencia funcional: [MVP 0.3](../MVP.md). Estado: contrato documental, sin validador implementado.
+Versión del contrato: 0.1. Revisión: 2026-11-30. Referencia funcional: [MVP vigente](../MVP.md). Estado: contrato documental, sin validador implementado.
 
 ## Contexto de entrada
 
@@ -52,7 +52,7 @@ Con fechas válidas: `compra <= entrega <= devolución` cuando las fechas opcion
 
 Cualquier error del [catálogo](ERRORES.md) bloquea la comparación completa. No se calcula con las filas restantes ni se muestra un resultado parcial como correcto. La aceptación del CSV no valida su completitud, el corte declarado ni la fidelidad comercial de sus valores.
 
-Los límites de tamaño y número de registros se definirán en MS-04; este contrato no promete capacidad ilimitada. Un rechazo por límite operativo deberá informar el límite aplicado. La política técnica de procesamiento y persistencia también corresponde a MS-04.
+Los [límites y la política técnica de MS-04](../arquitectura/DATOS-Y-EXPORTACION.md) establecen 5 MiB, 10 000 pedidos, procesamiento en memoria y mensajes operativos. Son límites adoptados para implementar, no capacidad medida. El contrato de entrada permanece en versión 0.1.
 
 ## Criterios de aceptación del contrato
 

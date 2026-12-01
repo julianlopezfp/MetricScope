@@ -13,7 +13,7 @@ Todos los códigos de este catálogo tienen severidad **error bloqueante**. No e
 5. Aplicar relaciones entre eventos solo si sus campos necesarios son válidos. Una entrega con formato inválido no genera además devolución sin entrega. La ausencia real de entrega sí puede producir DATE-004.
 6. Validar parámetros; comparar eventos con el corte solo si este es válido. Los errores independientes de valores/configuración pueden mostrarse juntos. Un error de sintaxis que impida delimitar registros detiene el análisis estructural posterior; no se inventan posiciones.
 
-Un registro puede tener varios errores independientes. El catálogo no promete un orden de presentación concreto de errores ni un límite de errores antes de MS-04. La aplicación deberá informar si la lista está truncada; nunca presentarla como validación completa.
+Un registro puede tener varios errores independientes. MS-04 concreta orden de presentación y límite de 100 diagnósticos en la [política técnica](../arquitectura/DATOS-Y-EXPORTACION.md). La aplicación deberá informar si la revisión se ha detenido; nunca presentarla como validación completa.
 
 ## Localización
 
@@ -59,6 +59,6 @@ En `invalidos/duplicate-id.csv`, el segundo pedido repite el primero:
 
 ## Parámetros y límites operativos
 
-Los ejemplos CFG se documentan en el [índice de ejemplos](ejemplos/README.md), porque no pertenecen a columnas del CSV. Los límites de bytes, registros y cantidad de errores se fijarán en MS-04; su mensaje deberá expresar el límite aplicado y el bloqueo, sin afirmar que el resto del archivo es válido.
+Los ejemplos CFG se documentan en el [índice de ejemplos](ejemplos/README.md), porque no pertenecen a columnas del CSV. Los límites de bytes, registros, diagnósticos y tiempo, junto a los códigos operativos OP-001–OP-006, están definidos en [datos y exportación](../arquitectura/DATOS-Y-EXPORTACION.md). Completan los 17 códigos de entrada anteriores sin sustituirlos. Un límite superado debe bloquear el cálculo sin afirmar que el resto del archivo es válido.
 
 No hay error automático para archivo incompleto, corte declarado incorrecto, cancelaciones no identificables o una tienda comercialmente equivocada. Esos hechos no se pueden inferir de este esquema. El texto literal N/A en una tienda no dispara un error de ausencia.

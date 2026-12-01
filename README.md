@@ -2,7 +2,7 @@
 
 Compara dos definiciones de una métrica sobre los mismos datos y explica sus diferencias con trazabilidad por pedido.
 
-**Estado: especificación del MVP y planificación. Todavía no hay una aplicación ejecutable.**
+**Estado: M0 documental completado (especificación, referencias y diseño). Todavía no hay una aplicación ejecutable.**
 
 ## El problema
 
@@ -21,6 +21,7 @@ El sistema también deberá mostrar entradas desde otros periodos, motivos solap
 - [Especificación del MVP](docs/MVP.md): reglas, contrato de datos, cálculo y escenarios de aceptación.
 - [Contrato CSV y errores](docs/datos/CONTRATO-CSV.md): formato de entrada y ejemplos válidos e inválidos.
 - [Escenarios S01–S14](docs/datos/escenarios/README.md): datos sintéticos y resultados esperados por pedido.
+- [Arquitectura y flujo de pantalla](docs/arquitectura/README.md): tecnologías, límites, exportación y bocetos.
 - [Backlog y fases](docs/BACKLOG.md): tareas, dependencias y definición de terminado.
 - [Tareas listas para trasladar a GitHub Issues](docs/tasks/README.md): un Markdown por tarea.
 
@@ -43,7 +44,7 @@ Quedan fuera importes, ratios, devoluciones parciales, conectores, SQL libre, IA
 3. **M2 · Flujo completo:** configuración, exploración y exportación.
 4. **M3 · MVP público:** documentación, demo y versión reproducible.
 
-No se han fijado tecnologías ni fechas de entrega. Las tareas de implementación están planificadas, no iniciadas.
+Las tecnologías y el diseño están decididos en MS-04; no hay fechas de entrega comprometidas. Las tareas de implementación están planificadas, no iniciadas.
 
 ## Posicionamiento
 

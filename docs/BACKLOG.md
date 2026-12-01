@@ -1,6 +1,6 @@
 # Backlog y fases
 
-Estado a 2026-11-30: MS-01 y MS-02 completadas mediante documentación revisada; MS-03 a MS-12 pendientes. Las referencias MS-01 a MS-12 son identificadores de planificación, no números de GitHub Issues.
+Estado a 2026-12-01: MS-01, MS-02 y MS-03 completadas mediante documentación y datos de referencia revisados; MS-04 a MS-12 pendientes. Las referencias MS-01 a MS-12 son identificadores de planificación, no números de GitHub Issues.
 
 ## Hitos
 
@@ -48,7 +48,7 @@ Comenzar por MS-01 → MS-02. Después pueden prepararse MS-03 y MS-04. El motor
 
 Cada archivo de [tasks/](tasks/README.md) es el cuerpo de una issue y su encabezado es el título propuesto. Crear los hitos y etiquetas sugeridos, y relacionar dependencias usando los números reales asignados por GitHub. Los enlaces relativos son navegables en el repositorio; al pegar el cuerpo en una issue conviene reemplazarlos por enlaces absolutos a los archivos del repositorio.
 
-Los cuatro hitos y las doce issues ya están creados. Consulta los enlaces en el índice de tareas. MS-01 tiene evidencia de revisión en la sección 10 de la especificación. MS-02 incorpora el [contrato CSV, catálogo y ejemplos](datos/CONTRATO-CSV.md); MS-03 a MS-12 permanecen pendientes. No se ha iniciado la implementación.
+Los cuatro hitos y las doce issues ya están creados. Consulta los enlaces en el índice de tareas. MS-01 tiene evidencia de revisión en la sección 10 de la especificación. MS-02 incorpora el [contrato CSV, catálogo y ejemplos](datos/CONTRATO-CSV.md); MS-03 incorpora los [datos sintéticos S01–S14 y sus expectativas](datos/escenarios/README.md); MS-04 a MS-12 permanecen pendientes. No se ha iniciado la implementación.
 
 ## Comunicación del progreso
 

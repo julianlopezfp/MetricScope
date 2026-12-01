@@ -1,0 +1,16 @@
+{
+  "status": "rejected",
+  "comparison": null,
+  "errors": [
+    {
+      "code": "VAL-003",
+      "severity": "error",
+      "record": 2,
+      "line": 3,
+      "field": "order_id",
+      "order_id": "S08-001",
+      "first_record": 1,
+      "first_line": 2
+    }
+  ]
+}

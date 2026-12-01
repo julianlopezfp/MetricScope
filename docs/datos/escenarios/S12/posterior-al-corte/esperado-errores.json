@@ -1,0 +1,14 @@
+{
+  "status": "rejected",
+  "comparison": null,
+  "errors": [
+    {
+      "code": "DATE-002",
+      "severity": "error",
+      "record": 1,
+      "line": 2,
+      "field": "fully_returned_on",
+      "order_id": "S12-001"
+    }
+  ]
+}

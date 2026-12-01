@@ -20,6 +20,7 @@ El sistema también deberá mostrar entradas desde otros periodos, motivos solap
 
 - [Especificación del MVP](docs/MVP.md): reglas, contrato de datos, cálculo y escenarios de aceptación.
 - [Contrato CSV y errores](docs/datos/CONTRATO-CSV.md): formato de entrada y ejemplos válidos e inválidos.
+- [Escenarios S01–S14](docs/datos/escenarios/README.md): datos sintéticos y resultados esperados por pedido.
 - [Backlog y fases](docs/BACKLOG.md): tareas, dependencias y definición de terminado.
 - [Tareas listas para trasladar a GitHub Issues](docs/tasks/README.md): un Markdown por tarea.
 

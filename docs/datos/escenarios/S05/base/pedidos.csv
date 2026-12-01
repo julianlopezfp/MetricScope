@@ -1,0 +1,3 @@
+order_id,purchased_on,fulfilled_on,fully_returned_on,purchase_channel,fulfillment_store_id
+S05-001,2026-10-30,2026-11-02,,online,A
+S05-002,2026-11-28,2026-12-02,,online,A

@@ -1,0 +1,24 @@
+{
+  "reference_format_version": "0.1",
+  "scenario": "S12",
+  "variant": "base",
+  "cutoff": "2026-12-10",
+  "period": {
+    "start": "2026-11-01",
+    "end": "2026-11-30"
+  },
+  "definitions": {
+    "A": {
+      "name": "A",
+      "date_field": "purchased_on",
+      "returns": "include",
+      "attribution": "purchase_channel"
+    },
+    "B": {
+      "name": "B",
+      "date_field": "purchased_on",
+      "returns": "exclude",
+      "attribution": "purchase_channel"
+    }
+  }
+}

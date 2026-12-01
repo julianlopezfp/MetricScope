@@ -1,0 +1,39 @@
+{
+  "status": "accepted",
+  "total_A": 1,
+  "total_B": 1,
+  "delta": 0,
+  "entries": 1,
+  "exits": 1,
+  "discrepant_orders": 2,
+  "transfers": 0,
+  "populations": {
+    "both": 0,
+    "only_A": 1,
+    "only_B": 1,
+    "neither": 0
+  },
+  "reason_groups": [
+    {
+      "population": "only_A",
+      "reason": "date",
+      "count": 1,
+      "delta": -1
+    },
+    {
+      "population": "only_B",
+      "reason": "date",
+      "count": 1,
+      "delta": 1
+    }
+  ],
+  "categories": [
+    {
+      "category": "Canal: online",
+      "total_A": 1,
+      "total_B": 1,
+      "delta": 0
+    }
+  ],
+  "transfer_matrix": []
+}

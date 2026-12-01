@@ -1,0 +1,38 @@
+{
+  "status": "accepted",
+  "total_A": 1,
+  "total_B": 1,
+  "delta": 0,
+  "entries": 0,
+  "exits": 0,
+  "discrepant_orders": 0,
+  "transfers": 1,
+  "populations": {
+    "both": 1,
+    "only_A": 0,
+    "only_B": 0,
+    "neither": 0
+  },
+  "reason_groups": [],
+  "categories": [
+    {
+      "category": "Canal: online",
+      "total_A": 1,
+      "total_B": 0,
+      "delta": -1
+    },
+    {
+      "category": "Tienda: A",
+      "total_A": 0,
+      "total_B": 1,
+      "delta": 1
+    }
+  ],
+  "transfer_matrix": [
+    {
+      "from": "Canal: online",
+      "to": "Tienda: A",
+      "count": 1
+    }
+  ]
+}

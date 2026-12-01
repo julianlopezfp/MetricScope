@@ -1,0 +1,24 @@
+{
+  "reference_format_version": "0.1",
+  "scenario": "S14",
+  "variant": "nombres-iguales",
+  "cutoff": "2026-12-10",
+  "period": {
+    "start": "2026-11-01",
+    "end": "2026-11-01"
+  },
+  "definitions": {
+    "A": {
+      "name": "Pedidos",
+      "date_field": "purchased_on",
+      "returns": "include",
+      "attribution": "purchase_channel"
+    },
+    "B": {
+      "name": "Pedidos",
+      "date_field": "purchased_on",
+      "returns": "include",
+      "attribution": "purchase_channel"
+    }
+  }
+}

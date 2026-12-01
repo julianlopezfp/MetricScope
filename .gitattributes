@@ -1,2 +1,3 @@
 # Preserve the exact bytes of CSV contract examples, including BOM, CRLF and invalid UTF-8.
 docs/datos/ejemplos/**/*.csv -text
+docs/datos/escenarios/**/*.csv -text

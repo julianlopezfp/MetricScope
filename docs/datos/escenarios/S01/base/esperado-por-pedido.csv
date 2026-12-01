@@ -1,0 +1,4 @@
+order_id,date_ok_A,return_ok_A,contribution_A,category_A,date_ok_B,return_ok_B,contribution_B,category_B,delta,population,reason_group,transfer
+S01-001,1,1,1,Canal: online,1,1,1,Canal: online,0,both,none,0
+S01-002,1,1,1,Canal: online,1,1,1,Canal: online,0,both,none,0
+S01-003,1,1,1,Canal: online,1,1,1,Canal: online,0,both,none,0

@@ -176,6 +176,8 @@ No se promete persistencia entre sesiones. El comportamiento de carga, descarga 
 
 ## 7. Escenarios de aceptación
 
+Los [datos sintéticos y resultados esperados S01–S14](datos/escenarios/README.md) se prepararon en MS-03 (2026-12-01). Incluyen variantes inválidas sin totales y una revisión razonada independiente de un motor. No cambian las reglas de esta especificación 0.3.
+
 Periodo de referencia: 2026-11-01 a 2026-11-30. Corte de referencia: 2026-12-10. Cada escenario usa un conjunto independiente salvo que se indique lo contrario. Salvo cambios expresos en la fila, A y B utilizan fecha de compra, incluyen devoluciones y atribuyen al canal. Todos los campos obligatorios están informados con identificadores únicos y valores válidos. Estos resultados son referencias documentales; todavía no son resultados ejecutados contra software.
 
 | ID | Caso | Resultado esperado |

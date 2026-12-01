@@ -1,6 +1,6 @@
 # Tareas listas para GitHub Issues
 
-Un archivo por tarea con título, hito, etiquetas sugeridas, dependencias y criterios de aceptación. MS-01 y MS-02 están completadas mediante documentación revisada; MS-03 a MS-12 permanecen pendientes. Las issues, hitos y etiquetas ya están creados en GitHub.
+Un archivo por tarea con título, hito, etiquetas sugeridas, dependencias y criterios de aceptación. MS-01, MS-02 y MS-03 están completadas mediante documentación y datos de referencia revisados; MS-04 a MS-12 permanecen pendientes. Las issues, hitos y etiquetas ya están creados en GitHub.
 
 - [MS-01 — Publicar especificación y límites del MVP](MS-01.md) · [Issue #1](https://github.com/julianlopezfp/MetricScope/issues/1)
 - [MS-02 — Documentar contrato CSV y catálogo de errores](MS-02.md) · [Issue #2](https://github.com/julianlopezfp/MetricScope/issues/2)

@@ -1,0 +1,33 @@
+{
+  "status": "accepted",
+  "total_A": 0,
+  "total_B": 1,
+  "delta": 1,
+  "entries": 1,
+  "exits": 0,
+  "discrepant_orders": 1,
+  "transfers": 0,
+  "populations": {
+    "both": 0,
+    "only_A": 0,
+    "only_B": 1,
+    "neither": 0
+  },
+  "reason_groups": [
+    {
+      "population": "only_B",
+      "reason": "date",
+      "count": 1,
+      "delta": 1
+    }
+  ],
+  "categories": [
+    {
+      "category": "Canal: online",
+      "total_A": 0,
+      "total_B": 1,
+      "delta": 1
+    }
+  ],
+  "transfer_matrix": []
+}

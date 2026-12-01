@@ -1,0 +1,188 @@
+{
+  "reference_format_version": "0.1",
+  "specification_version": "0.3",
+  "contract_version": "0.1",
+  "created_on": "2026-12-01",
+  "cases": [
+    {
+      "scenario": "S01",
+      "variant": "base",
+      "path": "S01/base",
+      "status": "accepted",
+      "input_records": 3,
+      "total_A": 3,
+      "total_B": 3,
+      "delta": 0
+    },
+    {
+      "scenario": "S02",
+      "variant": "base",
+      "path": "S02/base",
+      "status": "accepted",
+      "input_records": 120,
+      "total_A": 120,
+      "total_B": 103,
+      "delta": -17
+    },
+    {
+      "scenario": "S03",
+      "variant": "base",
+      "path": "S03/base",
+      "status": "accepted",
+      "input_records": 1,
+      "total_A": 0,
+      "total_B": 1,
+      "delta": 1
+    },
+    {
+      "scenario": "S04",
+      "variant": "base",
+      "path": "S04/base",
+      "status": "accepted",
+      "input_records": 1,
+      "total_A": 1,
+      "total_B": 0,
+      "delta": -1
+    },
+    {
+      "scenario": "S05",
+      "variant": "base",
+      "path": "S05/base",
+      "status": "accepted",
+      "input_records": 2,
+      "total_A": 1,
+      "total_B": 1,
+      "delta": 0
+    },
+    {
+      "scenario": "S06",
+      "variant": "base",
+      "path": "S06/base",
+      "status": "accepted",
+      "input_records": 1,
+      "total_A": 1,
+      "total_B": 1,
+      "delta": 0
+    },
+    {
+      "scenario": "S07",
+      "variant": "base",
+      "path": "S07/base",
+      "status": "accepted",
+      "input_records": 1,
+      "total_A": 1,
+      "total_B": 0,
+      "delta": -1
+    },
+    {
+      "scenario": "S08",
+      "variant": "duplicado",
+      "path": "S08/duplicado",
+      "status": "rejected",
+      "input_records": 2,
+      "error": "VAL-003"
+    },
+    {
+      "scenario": "S08",
+      "variant": "entrega-anterior",
+      "path": "S08/entrega-anterior",
+      "status": "rejected",
+      "input_records": 1,
+      "error": "DATE-003"
+    },
+    {
+      "scenario": "S08",
+      "variant": "evento-posterior",
+      "path": "S08/evento-posterior",
+      "status": "rejected",
+      "input_records": 1,
+      "error": "DATE-002"
+    },
+    {
+      "scenario": "S08",
+      "variant": "fecha-invalida",
+      "path": "S08/fecha-invalida",
+      "status": "rejected",
+      "input_records": 1,
+      "error": "DATE-001"
+    },
+    {
+      "scenario": "S09",
+      "variant": "base",
+      "path": "S09/base",
+      "status": "accepted",
+      "input_records": 1,
+      "total_A": 1,
+      "total_B": 1,
+      "delta": 0
+    },
+    {
+      "scenario": "S10",
+      "variant": "base",
+      "path": "S10/base",
+      "status": "accepted",
+      "input_records": 2,
+      "total_A": 0,
+      "total_B": 0,
+      "delta": 0
+    },
+    {
+      "scenario": "S11",
+      "variant": "base",
+      "path": "S11/base",
+      "status": "accepted",
+      "input_records": 3,
+      "total_A": 2,
+      "total_B": 2,
+      "delta": 0
+    },
+    {
+      "scenario": "S12",
+      "variant": "base",
+      "path": "S12/base",
+      "status": "accepted",
+      "input_records": 1,
+      "total_A": 1,
+      "total_B": 0,
+      "delta": -1
+    },
+    {
+      "scenario": "S12",
+      "variant": "posterior-al-corte",
+      "path": "S12/posterior-al-corte",
+      "status": "rejected",
+      "input_records": 1,
+      "error": "DATE-002"
+    },
+    {
+      "scenario": "S13",
+      "variant": "base",
+      "path": "S13/base",
+      "status": "accepted",
+      "input_records": 1,
+      "total_A": 0,
+      "total_B": 0,
+      "delta": 0
+    },
+    {
+      "scenario": "S14",
+      "variant": "base",
+      "path": "S14/base",
+      "status": "accepted",
+      "input_records": 1,
+      "total_A": 1,
+      "total_B": 1,
+      "delta": 0
+    },
+    {
+      "scenario": "S14",
+      "variant": "nombres-iguales",
+      "path": "S14/nombres-iguales",
+      "status": "accepted",
+      "input_records": 1,
+      "total_A": 1,
+      "total_B": 1,
+      "delta": 0
+    }
+  ]
+}

@@ -62,6 +62,6 @@ Pendiente de elección antes de publicar la primera versión del MVP. Este repos
 
 ## Comprobar el validador
 
-Con Node.js 24 y pnpm 11, ejecutar `pnpm install --frozen-lockfile`, `pnpm typecheck` y `pnpm test`. Las comprobaciones usan los archivos del contrato y los escenarios de referencia. Se comprueban la admisión o rechazo y la evaluación de cada definición. La reconciliación corresponde a MS-07.
+Con Node.js 24 y pnpm 11, ejecutar `pnpm install --frozen-lockfile`, `pnpm typecheck` y `pnpm test`. Las comprobaciones usan los archivos del contrato y los escenarios de referencia. Se comprueban la admisión o rechazo, la evaluación de cada definición y la reconciliación contra las referencias de MS-03.
 
 El validador recibe bytes y configuración y devuelve todos los pedidos válidos o diagnósticos sin pedidos. Los límites de bytes, registros y diagnósticos se aplican en esta capa. El plazo de 10 segundos se aplicará al integrar el worker con el flujo de carga.

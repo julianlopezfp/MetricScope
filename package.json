@@ -1,0 +1,1 @@
+{"name":"metricscope","private":true,"type":"module","packageManager":"pnpm@11.25.0","scripts":{"test":"node --test","typecheck":"tsc --noEmit"},"dependencies":{"csv-parse":"7.0.3"},"devDependencies":{"@types/node":"26.6.11","typescript":"7.0.2"}}

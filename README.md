@@ -2,7 +2,7 @@
 
 Compara dos definiciones de una métrica sobre los mismos datos y explica sus diferencias con trazabilidad por pedido.
 
-**Estado: M0 documental completado (especificación, referencias y diseño). Todavía no hay una aplicación ejecutable.**
+**Estado: M1 en curso. El validador CSV se puede ejecutar mediante las comprobaciones del repositorio. La aplicación todavía está pendiente.**
 
 ## El problema
 
@@ -44,7 +44,7 @@ Quedan fuera importes, ratios, devoluciones parciales, conectores, SQL libre, IA
 3. **M2 · Flujo completo:** configuración, exploración y exportación.
 4. **M3 · MVP público:** documentación, demo y versión reproducible.
 
-Las tecnologías y el diseño están decididos en MS-04; no hay fechas de entrega comprometidas. Las tareas de implementación están planificadas, no iniciadas.
+Las tecnologías y el diseño están decididos en MS-04; no hay fechas de entrega comprometidas. La implementación ha comenzado con MS-05.
 
 ## Posicionamiento
 
@@ -59,3 +59,9 @@ Los avances se documentarán mediante tareas, decisiones y entregas verificables
 ## Licencia
 
 Pendiente de elección antes de publicar la primera versión del MVP. Este repositorio todavía no declara una licencia de uso.
+
+## Comprobar el validador
+
+Con Node.js 24 y pnpm 11, ejecutar `pnpm install --frozen-lockfile`, `pnpm typecheck` y `pnpm test`. Las comprobaciones usan los archivos del contrato y los escenarios de referencia. Se comprueba su admisión o rechazo; la reconciliación se implementará en MS-06 y MS-07.
+
+El validador recibe bytes y configuración y devuelve todos los pedidos válidos o diagnósticos sin pedidos. Los límites de bytes, registros y diagnósticos se aplican en esta capa. El plazo de 10 segundos se aplicará al integrar el worker con el flujo de carga.

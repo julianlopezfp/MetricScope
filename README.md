@@ -2,7 +2,7 @@
 
 Compara dos definiciones de una métrica sobre los mismos datos y explica sus diferencias con trazabilidad por pedido.
 
-**Estado: M1 en curso. El validador CSV y la evaluación por pedido se pueden ejecutar mediante las comprobaciones del repositorio. La aplicación todavía está pendiente.**
+**Estado: M1 completado. El validador CSV y la evaluación por pedido se pueden ejecutar mediante las comprobaciones del repositorio. La aplicación todavía está pendiente.**
 
 ## El problema
 

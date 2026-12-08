@@ -2,7 +2,7 @@
 
 Compara dos definiciones de una métrica sobre los mismos datos y explica sus diferencias con trazabilidad por pedido.
 
-**Estado: M1 en curso. El validador CSV se puede ejecutar mediante las comprobaciones del repositorio. La aplicación todavía está pendiente.**
+**Estado: M1 en curso. El validador CSV y la evaluación por pedido se pueden ejecutar mediante las comprobaciones del repositorio. La aplicación todavía está pendiente.**
 
 ## El problema
 
@@ -62,6 +62,6 @@ Pendiente de elección antes de publicar la primera versión del MVP. Este repos
 
 ## Comprobar el validador
 
-Con Node.js 24 y pnpm 11, ejecutar `pnpm install --frozen-lockfile`, `pnpm typecheck` y `pnpm test`. Las comprobaciones usan los archivos del contrato y los escenarios de referencia. Se comprueba su admisión o rechazo; la reconciliación se implementará en MS-06 y MS-07.
+Con Node.js 24 y pnpm 11, ejecutar `pnpm install --frozen-lockfile`, `pnpm typecheck` y `pnpm test`. Las comprobaciones usan los archivos del contrato y los escenarios de referencia. Se comprueban la admisión o rechazo y la evaluación de cada definición. La reconciliación corresponde a MS-07.
 
 El validador recibe bytes y configuración y devuelve todos los pedidos válidos o diagnósticos sin pedidos. Los límites de bytes, registros y diagnósticos se aplican en esta capa. El plazo de 10 segundos se aplicará al integrar el worker con el flujo de carga.

@@ -2,7 +2,7 @@ import { parse } from 'csv-parse/browser/esm/sync';
 
 const columns = ['order_id', 'purchased_on', 'fulfilled_on', 'fully_returned_on', 'purchase_channel', 'fulfillment_store_id'] as const;
 type Field = typeof columns[number];
-type Order = Record<Field, string>;
+export type Order = Record<Field, string>;
 type Location = { record?: number; line?: number; field?: string; first_record?: number; first_line?: number };
 type Diagnostic = Location & { code: string; message: string; severity: 'error' };
 type Validation = { status: 'accepted'; orders: Order[] } |

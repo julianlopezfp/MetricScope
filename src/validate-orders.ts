@@ -20,6 +20,35 @@ function object(value: unknown): Record<string, unknown> {
   return typeof value === 'object' && value !== null ? value as Record<string, unknown> : {};
 }
 
+export function validateConfiguration(configuration: unknown): Diagnostic[] {
+  const errors: Diagnostic[] = [];
+  const report = (code: string, message: string, location: Location) =>
+    errors.push({ code, message, severity: 'error', ...location });
+  const cfg = object(configuration);
+  const period = object(cfg.period);
+  const { cutoff } = cfg;
+  const { start, end } = period;
+  for (const [field, value] of Object.entries({ cutoff, start, end })) {
+    if (!validDate(value)) report('CFG-001', 'El parámetro debe ser una fecha válida con formato YYYY-MM-DD.', { field });
+  }
+  if (validDate(start) && validDate(end) && start > end) report('CFG-002', 'El inicio del periodo no puede superar su fin.', { field: 'period.start' });
+  if (validDate(end) && validDate(cutoff) && end > cutoff) report('CFG-003', 'El fin del periodo no puede superar la fecha de corte.', { field: 'period.end' });
+  for (const side of ['A', 'B']) {
+    const definition = object(object(cfg.definitions)[side]);
+    const checks = {
+      name: typeof definition.name === 'string' && definition.name.trim().length > 0,
+      date_field: ['purchased_on', 'fulfilled_on'].some(value => value === definition.date_field),
+      returns: ['include', 'exclude'].some(value => value === definition.returns),
+      attribution: ['purchase_channel', 'fulfillment_store_id'].some(value => value === definition.attribution),
+    };
+    for (const [field, ok] of Object.entries(checks)) {
+      if (!ok) report('CFG-004', 'La propiedad es obligatoria o tiene un valor no admitido.', { field: side + '.' + field });
+    }
+  }
+
+  return errors;
+}
+
 export function validateOrders(bytes: Uint8Array, configuration: unknown): Validation {
   const errors: Diagnostic[] = [];
   const report = (code: string, message: string, location: Location = {}) => {
@@ -86,27 +115,10 @@ export function validateOrders(bytes: Uint8Array, configuration: unknown): Valid
     if (errors.length === limits.diagnostics) return rejected();
   }
 
-  const cfg = object(configuration);
-  const period = object(cfg.period);
-  const { cutoff } = cfg;
-  const { start, end } = period;
-  for (const [field, value] of Object.entries({ cutoff, start, end })) {
-    if (!validDate(value)) report('CFG-001', 'El parámetro debe ser una fecha válida con formato YYYY-MM-DD.', { field });
+  for (const { code, message, ...location } of validateConfiguration(configuration)) {
+    report(code, message, location);
   }
-  if (validDate(start) && validDate(end) && start > end) report('CFG-002', 'El inicio del periodo no puede superar su fin.', { field: 'period.start' });
-  if (validDate(end) && validDate(cutoff) && end > cutoff) report('CFG-003', 'El fin del periodo no puede superar la fecha de corte.', { field: 'period.end' });
-  for (const side of ['A', 'B']) {
-    const definition = object(object(cfg.definitions)[side]);
-    const checks = {
-      name: typeof definition.name === 'string' && definition.name.trim().length > 0,
-      date_field: ['purchased_on', 'fulfilled_on'].some(value => value === definition.date_field),
-      returns: ['include', 'exclude'].some(value => value === definition.returns),
-      attribution: ['purchase_channel', 'fulfillment_store_id'].some(value => value === definition.attribution),
-    };
-    for (const [field, ok] of Object.entries(checks)) {
-      if (!ok) report('CFG-004', 'La propiedad es obligatoria o tiene un valor no admitido.', { field: side + '.' + field });
-    }
-  }
+  const cutoff = object(configuration).cutoff;
 
   const identities = new Map<string, { record: number; line: number }>();
   const orders: Order[] = [];

@@ -2,7 +2,7 @@
 
 Compara dos definiciones de una métrica sobre los mismos datos y explica sus diferencias con trazabilidad por pedido.
 
-**Estado: M1 completado. El validador CSV y la evaluación por pedido se pueden ejecutar mediante las comprobaciones del repositorio. La aplicación todavía está pendiente.**
+**Estado: M1 completado. M2 en curso. El validador CSV y la evaluación por pedido se pueden ejecutar mediante las comprobaciones del repositorio. La aplicación local ya admite carga y configuración con un resumen de verificación.**
 
 ## El problema
 
@@ -64,4 +64,10 @@ Pendiente de elección antes de publicar la primera versión del MVP. Este repos
 
 Con Node.js 24 y pnpm 11, ejecutar `pnpm install --frozen-lockfile`, `pnpm typecheck` y `pnpm test`. Las comprobaciones usan los archivos del contrato y los escenarios de referencia. Se comprueban la admisión o rechazo, la evaluación de cada definición y la reconciliación contra las referencias de MS-03.
 
-El validador recibe bytes y configuración y devuelve todos los pedidos válidos o diagnósticos sin pedidos. Los límites de bytes, registros y diagnósticos se aplican en esta capa. El plazo de 10 segundos se aplicará al integrar el worker con el flujo de carga.
+El validador recibe bytes y configuración y devuelve todos los pedidos válidos o diagnósticos sin pedidos. Los límites de bytes, registros y diagnósticos se aplican en esta capa. El worker del flujo de carga cancela el procesamiento si supera 10 segundos.
+
+## Abrir la comparación local
+
+Después de instalar las dependencias, ejecuta `pnpm dev` y abre la URL de localhost que imprime Vite. Carga un CSV o elige «Usar demostración» para comparar S02. El archivo se procesa en el navegador.
+
+Para verificar el flujo en Chromium, ejecuta `pnpm exec playwright install chromium`, `pnpm build` y `pnpm test:browser`. Las pruebas usan la versión compilada.

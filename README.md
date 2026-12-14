@@ -2,19 +2,19 @@
 
 Compara dos definiciones de una métrica sobre los mismos datos y explica sus diferencias con trazabilidad por pedido.
 
-**Estado: M1 completado. M2 en curso. El validador CSV y la evaluación por pedido se pueden ejecutar mediante las comprobaciones del repositorio. La aplicación local ya admite carga y configuración con un resumen de verificación.**
+**Estado: M1 completado. M2 en curso. El validador CSV y la evaluación por pedido se pueden ejecutar mediante las comprobaciones del repositorio. La aplicación local ya admite carga y configuración y permite explorar los resultados por motivo, traslado y pedido.**
 
 ## El problema
 
 Dos equipos pueden publicar cifras diferentes de pedidos porque utilizan fechas, políticas de devolución o criterios de atribución distintos. MetricScope busca hacer explícitas esas reglas y mostrar las operaciones que explican la discrepancia.
 
-El MVP comparará recuentos de pedidos por fecha de compra o entrega, tratamiento de devoluciones completas y atribución por canal o tienda. Cada discrepancia podrá consultarse hasta llegar a los pedidos que la componen, sin contarlos dos veces.
+La aplicación compara recuentos de pedidos por fecha de compra o entrega, tratamiento de devoluciones completas y atribución por canal o tienda. Cada discrepancia puede consultarse hasta llegar a los pedidos que la componen, sin contarlos dos veces.
 
-## Ejemplo previsto
+## Demostración S02
 
-Sobre una misma instantánea, una definición cuenta 120 pedidos comprados en el periodo. Otra cuenta 103 pedidos entregados y no devueltos: 12 pedidos salen por devolución y 5 por estar pendientes. Son datos ilustrativos, no resultados de una implementación existente.
+Sobre una misma instantánea, una definición cuenta 120 pedidos comprados en el periodo. Otra cuenta 103 pedidos entregados y no devueltos: 12 pedidos salen por devolución y 5 por estar pendientes. Son datos sintéticos.
 
-El sistema también deberá mostrar entradas desde otros periodos, motivos solapados y reasignaciones de categoría que no alteran el total global.
+El sistema también muestra entradas desde otros periodos, motivos solapados y reasignaciones de categoría que no alteran el total global.
 
 ## Documentación
 
@@ -69,5 +69,7 @@ El validador recibe bytes y configuración y devuelve todos los pedidos válidos
 ## Abrir la comparación local
 
 Después de instalar las dependencias, ejecuta `pnpm dev` y abre la URL de localhost que imprime Vite. Carga un CSV o elige «Usar demostración» para comparar S02. El archivo se procesa en el navegador.
+
+Pulsa «Comparar» y abre «Ver pedidos» en la salida por devolución. Despliega S02-104 para comprobar las fechas y las condiciones de A y B. «Ver todos» recupera los 120 pedidos en páginas de 50. Para explorar traslados, cambia la atribución de B a tienda de recogida y vuelve a comparar.
 
 Para verificar el flujo en Chromium, ejecuta `pnpm exec playwright install chromium`, `pnpm build` y `pnpm test:browser`. Las pruebas usan la versión compilada.

@@ -1,11 +1,11 @@
 import { reconcileOrders } from './reconcile-orders.ts';
-import { validateOrders } from './validate-orders.ts';
+import { validateOrders, type Order } from './validate-orders.ts';
 import type { Definition, EvaluationWindow } from './evaluate-orders.ts';
 
 export type Configuration = EvaluationWindow & { definitions: { A: Definition; B: Definition } };
 export type ComparisonJob = { bytes: ArrayBuffer; configuration: Configuration };
 export type ComparisonReply =
-  | { kind: 'success'; result: ReturnType<typeof reconcileOrders>; sha256: string }
+  | { kind: 'success'; orders: Order[]; result: ReturnType<typeof reconcileOrders>; sha256: string }
   | { kind: 'invalid'; validation: Extract<ReturnType<typeof validateOrders>, { status: 'rejected' }> }
   | { kind: 'error'; message: string };
 
@@ -17,7 +17,7 @@ async function compare({ bytes, configuration }: ComparisonJob): Promise<Compari
   }
   const digest = await crypto.subtle.digest('SHA-256', bytes);
   const sha256 = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
-  return { kind: 'success', result: reconcileOrders(validation.orders, configuration.definitions, configuration), sha256 };
+  return { kind: 'success', orders: validation.orders, result: reconcileOrders(validation.orders, configuration.definitions, configuration), sha256 };
 }
 
 self.onmessage = async (event: MessageEvent<ComparisonJob>) => {

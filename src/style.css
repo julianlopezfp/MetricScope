@@ -32,3 +32,25 @@ dd { margin: 0; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabul
   main { margin-block: 1.25rem; }
   .source, .dates, .definitions { grid-template-columns: 1fr; }
 }
+
+.results { overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.results h2 { scroll-margin-top: 1rem; }
+.totals > div { background: #eaf5f3; color: #164d55; border-radius: .5rem; padding: .8rem; }
+.scroll { overflow: auto; max-height: 28rem; margin-block: 1rem; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .65rem; border-bottom: 1px solid #d5dee7; text-align: left; min-width: 5rem; }
+thead { background: #f3f5f8; position: sticky; top: 0; }
+td button { white-space: nowrap; }
+.pages { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin-block: 1rem; }
+summary, a { color: #164d55; cursor: pointer; font-weight: 600; }
+.order { border-top: 1px solid #d5dee7; }
+.order summary { padding-block: .8rem; }
+.order summary > * { display: inline-block; vertical-align: top; width: 31%; }
+.order[open] { background: #f3f5f8; padding: 0 .75rem 1rem; }
+.results a { display: inline-block; margin-top: 1rem; }
+@media (max-width: 40rem) {
+  .totals { grid-template-columns: 1fr; }
+  .order summary > * { width: 85%; }
+  .order summary span { display: block; margin-left: 1.2rem; }
+  label, input, select { min-width: 0; }
+}

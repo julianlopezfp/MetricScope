@@ -1,3 +1,4 @@
+import { Results } from './Results.tsx';
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import type { Definition } from './evaluate-orders.ts';
@@ -101,8 +102,6 @@ function App() {
     }
   }
 
-  const summary = view?.kind === 'success' ? view.result.summary : null;
-
   return <main>
     <header><h1>MetricScope</h1><p>Compara dos definiciones sobre el mismo archivo de pedidos.</p></header>
     <form onSubmit={event => { event.preventDefault(); void runComparison(); }}>
@@ -170,14 +169,7 @@ function App() {
       </li>)}</ul>
       {view.validation.truncated && <p>La revisión se detuvo al alcanzar 100 diagnósticos. Puede haber más.</p>}
     </section>}
-    {summary && <section aria-labelledby="result-heading" aria-live="polite">
-      <h2 id="result-heading">Comparación vigente</h2>
-      <dl className="totals">
-        <div><dt>A · {configuration.definitions.A.name}</dt><dd>{summary.total_A}</dd></div>
-        <div><dt>B · {configuration.definitions.B.name}</dt><dd>{summary.total_B}</dd></div>
-        <div><dt>Diferencia B − A</dt><dd>{summary.delta}</dd></div>
-      </dl>
-    </section>}
+    {view?.kind === 'success' && source && <Results reply={view} file={source.name} configuration={configuration} />}
   </main>;
 }
 

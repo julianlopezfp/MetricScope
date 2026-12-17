@@ -23,6 +23,7 @@ async function scenario(page: Page, id: string) {
 test('S02 con teclado a 320 px: motivos, evidencia y paginación', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/');
+  await expect(page.getByRole('button', { name: 'Usar demostración' })).toBeVisible();
   const key = (name: string) => page.keyboard.press(name);
   await key('Tab');
   await key('Tab');

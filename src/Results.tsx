@@ -1,3 +1,4 @@
+import { Downloads } from './Downloads.tsx';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { ComparisonReply, Configuration } from './comparison.worker.ts';
 import type { Order } from './validate-orders.ts';
@@ -41,8 +42,8 @@ function Table({ title, columns, children }: { title: string; columns: string[];
   </div>;
 }
 
-export function Results({ reply, file, configuration }: {
-  reply: Success; file: string; configuration: Configuration;
+export function Results({ reply, file, size, configuration }: {
+  reply: Success; file: string; size: number; configuration: Configuration;
 }) {
   const { summary: s, detail } = reply.result;
   const { definitions, cutoff, period } = configuration;
@@ -94,6 +95,7 @@ export function Results({ reply, file, configuration }: {
         })}
       </Table> : <p>Sin entradas ni salidas.</p>}
       <button className="secondary" onClick={() => show()}>Todos los pedidos</button>
+      <Downloads reply={reply} configuration={configuration} file={file} size={size} />
     </section>
     <section aria-labelledby="categories-heading">
       <h2 id="categories-heading">Categorías</h2>

@@ -2,7 +2,7 @@
 
 Compara dos definiciones de una métrica sobre los mismos datos y explica sus diferencias con trazabilidad por pedido.
 
-**Estado: M1 completado. M2 en curso. El validador CSV y la evaluación por pedido se pueden ejecutar mediante las comprobaciones del repositorio. La aplicación local ya admite carga y configuración y permite explorar los resultados por motivo, traslado y pedido.**
+**M2 completado.** La aplicación local permite cargar, comparar, explorar y exportar pedidos. La entrega pública queda para MS-12.
 
 ## El problema
 
@@ -73,3 +73,15 @@ Después de instalar las dependencias, ejecuta `pnpm dev` y abre la URL de local
 Pulsa «Comparar» y abre «Ver pedidos» en la salida por devolución. Despliega S02-104 para comprobar las fechas y las condiciones de A y B. «Ver todos» recupera los 120 pedidos en páginas de 50. Para explorar traslados, cambia la atribución de B a tienda de recogida y vuelve a comparar.
 
 Para verificar el flujo en Chromium, ejecuta `pnpm exec playwright install chromium`, `pnpm build` y `pnpm test:browser`. Las pruebas usan la versión compilada.
+
+## Repetir una comparación exportada
+
+Guarda el original sin volver a grabarlo y descarga los dos archivos desde «Exportar comparación». Incluso desde un grupo filtrado, **metricscope-detail.csv** contiene todos los pedidos y sus campos originales. Trátalo como información sensible si usas datos reales. Importa las columnas como texto para evitar fórmulas o cambios en identificadores. **metricscope-comparison.json** guarda el resumen, las reglas y las dos huellas. También puede contener nombres de tiendas o canales.
+
+1. Abre el JSON y localiza `engine.commit`. En otra carpeta, ejecuta `git clone https://github.com/julianlopezfp/MetricScope.git reproduccion`, entra en `reproduccion` y ejecuta `git switch --detach <SHA>` sustituyendo el marcador por ese valor. Si vale `null`, la revisión no está acreditada. Genera la comparación desde una copia limpia del repositorio para obtener un SHA verificable.
+2. Con Node.js 24 y la versión de pnpm indicada en package.json, ejecuta `pnpm install --frozen-lockfile`, `pnpm build` y `pnpm preview`. Abre la dirección de localhost. El servidor de desarrollo no fija una revisión.
+3. Selecciona el mismo CSV con el mismo nombre o pulsa «Usar demostración» si el origen era la demo S02. Copia manualmente el corte, el periodo y ambas definiciones de `configuration`, incluidos los nombres. El MVP no importa JSON.
+4. Pulsa «Comparar» y abre «Huella SHA-256». Debe coincidir con `source.sha256`. La huella identifica bytes. Cambiar LF por CRLF o añadir un BOM la modifica aunque los totales sigan iguales. Renombrar el archivo solo cambia el nombre en el JSON.
+5. Descarga ambos archivos en otra carpeta. Compara los resúmenes y verifica que el SHA-256 del detalle coincide con `detail.sha256` de la primera exportación. En PowerShell usa `Get-FileHash -Algorithm SHA256 metricscope-detail.csv` e ignora las diferencias entre mayúsculas y minúsculas. Con la misma revisión, origen y configuración, cada descarga debe coincidir byte a byte con su primera copia.
+
+Consulta el [contrato de exportación](docs/arquitectura/DATOS-Y-EXPORTACION.md) para interpretar las 18 columnas y los códigos.

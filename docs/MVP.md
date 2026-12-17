@@ -170,9 +170,9 @@ La pantalla muestra archivo, corte, periodo, reglas, totales, entradas, salidas,
 
 Debe distinguir errores, cero pedidos en el periodo y ausencia de diferencias. Una diferencia neta cero no oculta movimientos compensados.
 
-Exportación prevista: detalle CSV y configuración JSON con versión del esquema, versión del motor, corte, periodo, definiciones y huella del contenido del archivo. La huella identifica bytes, no equivalencia semántica. El archivo original es necesario para reproducir el resultado; no se reconstruye a partir de la huella. La versión del motor se incorporará cuando exista una implementación.
+Exportación disponible en MS-11: detalle CSV y configuración JSON con versión del esquema, versión del motor, corte, periodo, definiciones y huella del contenido del archivo. La huella identifica bytes, no equivalencia semántica. El archivo original es necesario para reproducir el resultado; no se reconstruye a partir de la huella. El motor se identifica con la versión 0.1.0 y el commit de compilación.
 
-El diseño de MS-04 establece procesamiento en memoria en el navegador, sin persistencia entre sesiones. La [política de datos, límites y exportación](arquitectura/DATOS-Y-EXPORTACION.md) fija las descargas, versiones y SHA-256; su comportamiento aún debe implementarse y verificarse.
+El diseño de MS-04 establece procesamiento en memoria en el navegador, sin persistencia entre sesiones. La [política de datos, límites y exportación](arquitectura/DATOS-Y-EXPORTACION.md) fija las descargas, versiones y SHA-256; MS-11 verifica las descargas en Chromium.
 
 ## 7. Escenarios de aceptación
 

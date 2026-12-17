@@ -1,6 +1,6 @@
 # Datos, límites, huella y exportación
 
-Fecha: 2026-12-01. Decisiones de MS-04, pendientes de implementación y medición.
+Diseño de MS-04. Exportación implementada en MS-11 el 2026-12-17.
 
 ## Procesamiento y persistencia
 
@@ -56,12 +56,12 @@ El nombre y tamaño ayudan a reconocer un archivo, pero no son su identidad. La 
 | input_contract_version | 0.1 | Contrato CSV vigente. |
 | configuration_schema_version | 1.0.0 | Estructura de configuración del producto definida aquí. |
 | export_schema_version | 1.0.0 | Estructura de los archivos exportados. |
-| engine_version | 0.1.0 previsto para primera entrega; valor real del build al implementar | Reglas de cálculo publicadas. No se informa como motor ya existente. |
+| engine_version | 0.1.0 | Reglas de cálculo del motor. |
 | engine_commit | SHA Git completo incorporado al build | Revisión exacta del código que produjo el resultado. |
 
-La configuración y exportación no comparten versión con reference_format_version 0.1 de las referencias de MS-03. No se modificarán aquellas expectativas para fingir que son exportaciones actuales. MS-11 hará la correspondencia explícita entre referencias y formato del producto.
+La configuración y exportación no comparten versión con reference_format_version 0.1 de las referencias de MS-03. No se modificarán aquellas expectativas para fingir que son exportaciones actuales. MS-11 antepone los seis campos del original a las columnas de esperado-por-pedido.csv posteriores a order_id. Del resumen se omite status porque solo se exportan resultados aceptados. La configuración excluye scenario, variant y reference_format_version.
 
-Un cambio incompatible de estructura incrementa versión mayor; una ampliación compatible, menor; una corrección sin cambio de estructura, parche. Un cambio de reglas actualiza versión de motor y revisa especificación, escenarios y documentación. Las versiones reales y lockfile se fijan en la implementación. Un build de desarrollo sin revisión identificable no debe presentarse como una entrega reproducible.
+Un cambio incompatible de estructura incrementa versión mayor; una ampliación compatible, menor; una corrección sin cambio de estructura, parche. Un cambio de reglas actualiza versión de motor y revisa especificación, escenarios y documentación. En desarrollo, sin Git o con cambios locales, engine.commit vale null y la interfaz advierte de la falta de una revisión verificable. Un build de desarrollo sin revisión identificable no debe presentarse como una entrega reproducible.
 
 ## Formatos de descarga
 
@@ -110,12 +110,12 @@ La huella del detalle se calcula después de serializar su CSV; no es la huella 
 ## Reproducir sin ampliar el alcance
 
 1. Conservar archivo original, CSV de detalle y JSON de comparación.
-2. Abrir la versión del código indicada por engine_commit, con sus dependencias fijadas.
+2. Abrir la versión del código indicada por engine.commit, con sus dependencias fijadas.
 3. Cargar el original y verificar su SHA-256.
 4. Introducir el corte, periodo y reglas que contiene el JSON; no se necesita importar el JSON en la UI.
 5. Comparar y contrastar detalle/resumen. La misma serialización debe producir la misma huella del detalle.
 
-No se promete ejecutar versiones antiguas desde la demo pública actual; se documentará cómo obtenerlas desde Git. El export no contiene el archivo fuente y no permite reconstruirlo.
+No se promete ejecutar versiones antiguas desde la demo pública actual; el [README](../../README.md#repetir-una-comparación-exportada) explica cómo obtenerlas desde Git. El export no contiene el archivo fuente y no permite reconstruirlo.
 
 ## Fuentes de las APIs
 

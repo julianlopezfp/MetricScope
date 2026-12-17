@@ -169,7 +169,7 @@ function App() {
       </li>)}</ul>
       {view.validation.truncated && <p>La revisión se detuvo al alcanzar 100 diagnósticos. Puede haber más.</p>}
     </section>}
-    {view?.kind === 'success' && source && <Results reply={view} file={source.name} configuration={configuration} />}
+    {view?.kind === 'success' && source && <Results reply={view} file={source.name} size={source.blob.size} configuration={configuration} />}
   </main>;
 }
 

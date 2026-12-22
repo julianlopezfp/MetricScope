@@ -118,7 +118,7 @@ function App() {
           <button type="button" className="secondary" onClick={loadDemo}>Usar demostración</button>
         </div>
         <p className="current-file">Archivo seleccionado · {source?.name ?? 'Ninguno'}</p>
-        <p>El CSV se procesa en este navegador. Debe contener los pedidos relevantes para ambas definiciones. MetricScope no puede comprobar si faltan pedidos.</p>
+        <p>El CSV se procesa en este navegador. Máximo 5 MiB y 10 000 pedidos. Al recargar se pierde la sesión. Debe contener los pedidos relevantes para ambas definiciones. MetricScope no puede comprobar si faltan pedidos.</p>
         <div className="dates">
           <label>Fecha de corte<input type="date" required value={configuration.cutoff}
             onChange={event => update({ ...configuration, cutoff: event.target.value })} /></label>
@@ -170,6 +170,7 @@ function App() {
       {view.validation.truncated && <p>La revisión se detuvo al alcanzar 100 diagnósticos. Puede haber más.</p>}
     </section>}
     {view?.kind === 'success' && source && <Results reply={view} file={source.name} size={source.blob.size} configuration={configuration} />}
+    <footer>MetricScope v0.1.0 · <a href="https://github.com/julianlopezfp/MetricScope/tree/v0.1.0">Código y documentación</a> · <a href="./THIRD_PARTY_NOTICES.txt">Créditos</a></footer>
   </main>;
 }
 

@@ -64,13 +64,13 @@ La decodificación UTF-8 estricta y SHA-256 se aplican sobre los bytes originale
 
 MS-05 debe comprobar especialmente comillas sueltas, texto tras cierre, saltos internos, cabeceras duplicadas y registro vacío intermedio. Si la biblioteca no cumple un caso, se revisa el adaptador o esta decisión; no se relaja el contrato para aprobar el ejemplo.
 
-## Ejecución y despliegue previstos
+## Ejecución y despliegue en MS-12
 
-Cuando exista implementación: instalar dependencias desde lockfile con npm ci, ejecutar desarrollo con npm run dev, comprobaciones con npm test y construir con npm run build. Serán scripts de paquete a crear más adelante; hoy esos comandos no existen en el repositorio. npm run preview servirá el build para revisión local. Usar localhost o HTTPS, no abrir index.html con file://.
+Node.js 24 y pnpm 11.25.0 con lockfile. Sigue el [README](../../README.md) para ejecutar las comprobaciones y la demo local.
 
-La demo será un build estático con base /MetricScope/ en GitHub Pages. Se publicará mediante GitHub Actions en MS-12 tras las comprobaciones, sin activar ahora Pages ni crear workflows. Node.js solo se necesita para desarrollo/build; no para el cálculo en un servidor. Se fijará una versión LTS compatible con las dependencias elegidas al implementar.
+El flujo Engine checks valida cada cambio en main y cada pull request. Para desplegar, ejecutar manualmente el mismo flujo en main. Solo después de pasar las pruebas se empaqueta dist y se publica en GitHub Pages desde el trabajo deploy. La base relativa conserva la ruta /MetricScope/. La revisión de la demo puede cambiar con cada despliegue. Para repetir una versión anterior, usar el commit del JSON.
 
-## Verificación futura y riesgos abiertos
+## Plan de verificación original
 
 - MS-05: validar ejemplos CSV y errores; demostrar fidelidad de posiciones y ausencia de normalización.
 - MS-06/MS-07: producir las referencias S01–S14, incluidas compensaciones y traslados.

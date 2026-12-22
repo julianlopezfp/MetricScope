@@ -2,7 +2,7 @@
 
 Compara dos definiciones de una métrica sobre los mismos datos y explica sus diferencias con trazabilidad por pedido.
 
-**M2 completado.** La aplicación local permite cargar, comparar, explorar y exportar pedidos. La entrega pública queda para MS-12.
+[**Abrir demostración**](https://julianlopezfp.github.io/MetricScope/) · [Versión v0.1.0](https://github.com/julianlopezfp/MetricScope/releases/tag/v0.1.0) · [Pruebas](https://github.com/julianlopezfp/MetricScope/actions/workflows/engine.yml)
 
 ## El problema
 
@@ -12,7 +12,18 @@ La aplicación compara recuentos de pedidos por fecha de compra o entrega, trata
 
 ## Demostración S02
 
+Pulsa **Usar demostración** y después **Comparar**. Puedes probarla sin cuenta, credenciales ni datos propios. El ejemplo cubre noviembre de 2026 con corte el 10 de diciembre.
+
 Sobre una misma instantánea, una definición cuenta 120 pedidos comprados en el periodo. Otra cuenta 103 pedidos entregados y no devueltos: 12 pedidos salen por devolución y 5 por estar pendientes. Son datos sintéticos.
+
+| Definición o cambio | Pedidos |
+|---|---:|
+| A · Compra, incluidas devoluciones | 120 |
+| Salidas por devolución | −12 |
+| Salidas por fecha | −5 |
+| B · Entrega o recogida, sin devoluciones | 103 |
+
+Abre «Ver pedidos» en la fila de devolución y despliega S02-104. Se compró el día 1, se entregó el 2 y se devolvió el 3. Ambas fechas están en noviembre. La regla de devolución explica el paso de 1 a 0. Descarga el CSV completo y el JSON para repetir el análisis.
 
 El sistema también muestra entradas desde otros periodos, motivos solapados y reasignaciones de categoría que no alteran el total global.
 
@@ -23,7 +34,7 @@ El sistema también muestra entradas desde otros periodos, motivos solapados y r
 - [Escenarios S01–S14](docs/datos/escenarios/README.md): datos sintéticos y resultados esperados por pedido.
 - [Arquitectura y flujo de pantalla](docs/arquitectura/README.md): tecnologías, límites, exportación y bocetos.
 - [Backlog y fases](docs/BACKLOG.md): tareas, dependencias y definición de terminado.
-- [Tareas listas para trasladar a GitHub Issues](docs/tasks/README.md): un Markdown por tarea.
+- [Tareas y criterios de aceptación](docs/tasks/README.md): un Markdown por tarea.
 
 - [Plan de publicaciones](docs/comunicacion/README.md): cadencia, temas, evidencia y relación con hitos e issues.
 
@@ -44,7 +55,6 @@ Quedan fuera importes, ratios, devoluciones parciales, conectores, SQL libre, IA
 3. **M2 · Flujo completo:** configuración, exploración y exportación.
 4. **M3 · MVP público:** documentación, demo y versión reproducible.
 
-Las tecnologías y el diseño están decididos en MS-04; no hay fechas de entrega comprometidas. La implementación ha comenzado con MS-05.
 
 ## Posicionamiento
 
@@ -60,19 +70,32 @@ Los avances se documentarán mediante tareas, decisiones y entregas verificables
 
 Pendiente de elección antes de publicar la primera versión del MVP. Este repositorio todavía no declara una licencia de uso.
 
-## Comprobar el validador
+## Ejecución y comprobaciones
 
-Con Node.js 24 y pnpm 11, ejecutar `pnpm install --frozen-lockfile`, `pnpm typecheck` y `pnpm test`. Las comprobaciones usan los archivos del contrato y los escenarios de referencia. Se comprueban la admisión o rechazo, la evaluación de cada definición y la reconciliación contra las referencias de MS-03.
+Usa Git, Node.js 24 y pnpm 11.25.0. Desde una carpeta nueva ejecuta lo siguiente.
 
-El validador recibe bytes y configuración y devuelve todos los pedidos válidos o diagnósticos sin pedidos. Los límites de bytes, registros y diagnósticos se aplican en esta capa. El worker del flujo de carga cancela el procesamiento si supera 10 segundos.
+```sh
+git clone --branch v0.1.0 https://github.com/julianlopezfp/MetricScope.git
+cd MetricScope
+pnpm install --frozen-lockfile
+pnpm typecheck
+pnpm test
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:browser
+pnpm preview
+```
 
-## Abrir la comparación local
+Abre el enlace de localhost que imprime Vite. En Linux puede hacer falta instalar las bibliotecas de Chromium con `pnpm exec playwright install --with-deps chromium`. Usa `pnpm dev` para desarrollo. La vista previa necesita HTTP en localhost o HTTPS para Web Crypto.
 
-Después de instalar las dependencias, ejecuta `pnpm dev` y abre la URL de localhost que imprime Vite. Carga un CSV o elige «Usar demostración» para comparar S02. El archivo se procesa en el navegador.
+React y React DOM renderizan la interfaz. csv-parse interpreta el CSV. TypeScript, Vite y Playwright cubren tipos, compilación y pruebas de navegador. Las versiones se fijan en [package.json](package.json) y [pnpm-lock.yaml](pnpm-lock.yaml). Consulta los [avisos de terceros](public/THIRD_PARTY_NOTICES.txt).
 
-Pulsa «Comparar» y abre «Ver pedidos» en la salida por devolución. Despliega S02-104 para comprobar las fechas y las condiciones de A y B. «Ver todos» recupera los 120 pedidos en páginas de 50. Para explorar traslados, cambia la atribución de B a tienda de recogida y vuelve a comparar.
+## Datos y limitaciones
 
-Para verificar el flujo en Chromium, ejecuta `pnpm exec playwright install chromium`, `pnpm build` y `pnpm test:browser`. Las pruebas usan la versión compilada.
+- CSV UTF-8 de hasta 5 MiB y 10 000 pedidos. Se muestran hasta 100 diagnósticos. El procesamiento se cancela tras 10 segundos en el worker.
+- GitHub Pages sirve recursos estáticos, incluido el worker. El navegador calcula la comparación en memoria. La aplicación no envía pedidos, nombres de archivo, reglas ni huellas al servidor. El alojamiento puede registrar las peticiones HTTP de los recursos.
+- Recargar borra la sesión. Las descargas quedan en tu dispositivo. Usa datos sintéticos en la demo. La herramienta no comprueba si el archivo cubre ambos criterios ni corrige datos ausentes.
+- Pruebas de navegador en Chromium. No se garantiza funcionamiento sin conexión ni compatibilidad con todos los navegadores. El recuento refleja una instantánea con devoluciones completas conocidas al corte.
 
 ## Repetir una comparación exportada
 

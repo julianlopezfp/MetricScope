@@ -54,3 +54,9 @@ summary, a { color: #164d55; cursor: pointer; font-weight: 600; }
   .order summary span { display: block; margin-left: 1.2rem; }
   label, input, select { min-width: 0; }
 }
+.table-hint { display: none; }
+@media (max-width: 40rem) {
+  .table-hint { display: block; font-size: .95rem; color: #465564; }
+  .scroll table { min-width: 36rem; }
+  .scroll th { overflow-wrap: normal; }
+}

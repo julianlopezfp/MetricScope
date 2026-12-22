@@ -34,12 +34,15 @@ function Evidence({ row, order }: { row: Row; order: Order }) {
 }
 
 function Table({ title, columns, children }: { title: string; columns: string[]; children: ReactNode }) {
-  return <div className="scroll" role="region" aria-label={title} tabIndex={0}>
-    <table aria-label={title}>
-      <thead><tr>{columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
-      <tbody>{children}</tbody>
-    </table>
-  </div>;
+  return <>
+    <span className="table-hint">Desplaza la tabla horizontalmente para ver todas las columnas.</span>
+    <div className="scroll" role="region" aria-label={title} tabIndex={0}>
+      <table aria-label={title}>
+        <thead><tr>{columns.map(column => <th scope="col" key={column}>{column}</th>)}</tr></thead>
+        <tbody>{children}</tbody>
+      </table>
+    </div>
+  </>;
 }
 
 export function Results({ reply, file, size, configuration }: {

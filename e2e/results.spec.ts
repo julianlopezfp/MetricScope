@@ -38,6 +38,10 @@ test('S02 con teclado a 320 px: motivos, evidencia y paginación', async ({ page
   await key('Enter');
   await expect(page.getByText(/[a-f0-9]{64}/)).toBeVisible();
   await key('Tab');
+  const table = page.getByRole('region', { name: 'Motivos' });
+  await expect(table).toBeFocused();
+  await key('ArrowRight');
+  await expect.poll(() => table.evaluate(element => element.scrollLeft)).toBeGreaterThan(0);
   await key('Tab');
   await expect(page.getByRole('button', { name: /Salida · Fecha/ })).toBeFocused();
   await key('Tab');

@@ -12,4 +12,4 @@ Primera versión pública del MVP. [Abrir la demo](https://julianlopezfp.github.
 
 El MVP cuenta pedidos completos. Quedan fuera importes, devoluciones parciales, importación de sesiones y conexiones a sistemas externos. Máximo 5 MiB y 10 000 pedidos. El cálculo ocurre en el navegador. El CSV descargado incluye las filas completas, incluso las que no se muestran en el filtro.
 
-[Instrucciones de instalación y reproducción](https://github.com/julianlopezfp/MetricScope/blob/v0.1.0/README.md) · [Evidencia de MS-12](https://github.com/julianlopezfp/MetricScope/issues/12)
+[Instrucciones de instalación y reproducción](https://github.com/julianlopezfp/MetricScope/blob/main/README.md) · [Evidencia de MS-12](https://github.com/julianlopezfp/MetricScope/issues/12)

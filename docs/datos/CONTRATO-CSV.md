@@ -1,6 +1,6 @@
 # Contrato CSV de pedidos
 
-Versión del contrato: 0.1. Revisión: 2026-11-30. Referencia funcional: [MVP vigente](../MVP.md). Estado: contrato documental, sin validador implementado.
+Versión del contrato: 0.1. Revisión: 2026-11-30. Referencia funcional: [MVP vigente](../MVP.md). Aplicado por el [validador de v0.1.0](../../src/validate-orders.ts).
 
 ## Contexto de entrada
 
@@ -48,11 +48,11 @@ Se exige `inicio <= fin <= corte`. Un periodo de un día es válido. Los extremo
 
 Con fechas válidas: `compra <= entrega <= devolución` cuando las fechas opcionales existen. Una devolución exige entrega. Una tienda informada sin entrega es válida.
 
-## Resultado de la validación futura
+## Resultado de la validación
 
 Cualquier error del [catálogo](ERRORES.md) bloquea la comparación completa. No se calcula con las filas restantes ni se muestra un resultado parcial como correcto. La aceptación del CSV no valida su completitud, el corte declarado ni la fidelidad comercial de sus valores.
 
-Los [límites y la política técnica de MS-04](../arquitectura/DATOS-Y-EXPORTACION.md) establecen 5 MiB, 10 000 pedidos, procesamiento en memoria y mensajes operativos. Son límites adoptados para implementar, no capacidad medida. El contrato de entrada permanece en versión 0.1.
+Los [límites y la política técnica de MS-04](../arquitectura/DATOS-Y-EXPORTACION.md) establecen 5 MiB, 10 000 pedidos, procesamiento en memoria y mensajes operativos. El validador acepta ambos máximos y rechaza los archivos que los superan. El contrato de entrada permanece en versión 0.1.
 
 ## Criterios de aceptación del contrato
 
@@ -64,7 +64,7 @@ Los [límites y la política técnica de MS-04](../arquitectura/DATOS-Y-EXPORTAC
 - [x] Los ejemplos válidos e inválidos tienen resultado esperado localizable.
 - [x] Los límites de verificación del archivo están explícitos.
 
-Estas casillas acreditan documentación revisada. Las pruebas del validador se implementarán en MS-05 y MS-08. Los ejemplos de formato no sustituyen el dataset de reconciliación de MS-03.
+Estas casillas acreditan documentación revisada. Las [pruebas del validador](../../test/validate-orders.test.mjs) verifican el contrato. Los ejemplos de formato no sustituyen el dataset de reconciliación de MS-03.
 
 ## Evidencia
 

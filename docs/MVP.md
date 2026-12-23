@@ -1,8 +1,8 @@
 # Especificación del MVP
 
-Versión de la especificación: 0.4. Fecha de revisión: 2026-12-01.
+Versión de la especificación: 0.5. Fecha de revisión: 2026-12-23.
 
-Estado: alcance de producto definido para planificación; implementación no iniciada. Las decisiones técnicas de MS-04 están en [arquitectura](arquitectura/README.md); su implementación está pendiente.
+MVP publicado bajo licencia MIT. Consulta la [versión v0.1.0](RELEASE-v0.1.0.md), la [arquitectura](arquitectura/README.md) y las [pruebas de entrega](tasks/MS-12.md).
 
 ## 1. Objetivo y usuario
 
@@ -52,7 +52,7 @@ Un identificador de tienda puede estar informado antes de la recogida como tiend
 
 ## 3. Contrato de datos
 
-Contrato detallado: [Contrato CSV](datos/CONTRATO-CSV.md), [catálogo de errores](datos/ERRORES.md) y [ejemplos con resultados esperados](datos/ejemplos/README.md). Estos documentos detallan esta sección; no constituyen una implementación.
+Contrato detallado: [Contrato CSV](datos/CONTRATO-CSV.md), [catálogo de errores](datos/ERRORES.md) y [ejemplos con resultados esperados](datos/ejemplos/README.md). El [validador](../src/validate-orders.ts) aplica el contrato.
 
 Un CSV representa el estado conocido de los pedidos en una fecha de corte declarada por quien lo carga. La fecha de corte se registra fuera del archivo y se aplica a A y B.
 
@@ -178,7 +178,7 @@ El diseño de MS-04 establece procesamiento en memoria en el navegador, sin pers
 
 Los [datos sintéticos y resultados esperados S01–S14](datos/escenarios/README.md) se prepararon en MS-03 (2026-12-01). Incluyen variantes inválidas sin totales y una revisión razonada independiente de un motor. Sus reglas de cálculo siguen vigentes; la revisión 0.4 añade decisiones técnicas, sin cambiar estas expectativas.
 
-Periodo de referencia: 2026-11-01 a 2026-11-30. Corte de referencia: 2026-12-10. Cada escenario usa un conjunto independiente salvo que se indique lo contrario. Salvo cambios expresos en la fila, A y B utilizan fecha de compra, incluyen devoluciones y atribuyen al canal. Todos los campos obligatorios están informados con identificadores únicos y valores válidos. Estos resultados son referencias documentales; todavía no son resultados ejecutados contra software.
+Periodo de referencia: 2026-11-01 a 2026-11-30. Corte de referencia: 2026-12-10. Cada escenario usa un conjunto independiente salvo que se indique lo contrario. Salvo cambios expresos en la fila, A y B utilizan fecha de compra, incluyen devoluciones y atribuyen al canal. Todos los campos obligatorios están informados con identificadores únicos y valores válidos. Las [pruebas del motor](../test/) contrastan los resultados con las 19 variantes de referencia.
 
 | ID | Caso | Resultado esperado |
 |---|---|---|
@@ -195,7 +195,7 @@ Periodo de referencia: 2026-11-01 a 2026-11-30. Corte de referencia: 2026-12-10.
 
 ### Casos complementarios de frontera
 
-Estos casos forman parte de la verificación futura de MS-03 y MS-08, además de S01–S10.
+MS-08 verifica también estos casos junto con S01–S10.
 
 | ID | Caso | Resultado esperado |
 |---|---|---|
@@ -208,11 +208,11 @@ Estos casos forman parte de la verificación futura de MS-03 y MS-08, además de
 
 Todos los escenarios y las invariantes están verificados; el flujo completo permite cargar, comparar, explorar y exportar; otra persona reproduce la demo siguiendo el README. La versión tiene documentación, licencia elegida y limitaciones visibles.
 
-## 9. Hipótesis y decisiones pendientes
+## 9. Hipótesis y alcance verificado
 
 La utilidad comercial y la diferenciación no están validadas. Se contrastarán posteriormente con posibles usuarios. No se afirmará que las capacidades son únicas.
 
-MS-04 ha documentado arquitectura, tecnologías, límites, identidad de versión, ejecución de demo y política de datos. Quedan pendientes instalar y fijar versiones concretas de dependencias, implementar y medir el comportamiento y verificar compatibilidad y tratamiento de datos antes de publicar la demo. Cualquier cambio funcional actualiza esta especificación y los escenarios afectados.
+Las [dependencias](../pnpm-lock.yaml) están fijadas. [MS-12](tasks/MS-12.md) documenta las comprobaciones en Chromium, incluido el tratamiento local de los datos. La compatibilidad con otros navegadores queda por verificar.
 
 
 ## 10. Revisión MS-01 y trazabilidad
@@ -223,14 +223,14 @@ Revisión documental realizada el 2026-11-30. Completar MS-01 significa cerrar l
 |---|---|---|
 | Usuario, problema, flujo, alcance y exclusiones | Secciones 1–2 y flujo principal. | Documentado, incluido el universo de pedidos admitido. |
 | Corte, periodo, granularidad, categorías y ausencias | Glosario y secciones 2–5. | Definidos; fronteras inclusivas y limitaciones de completitud explícitas. |
-| S01–S10 e invariantes | Secciones 5 y 7. | Referencias manuales revisadas; añadidos S11–S14. Verificación ejecutable pendiente de MS-03/MS-08. |
+| S01–S10 e invariantes | Secciones 5 y 7. | Referencias manuales revisadas; añadidos S11–S14. Verificación posterior en MS-08 con los datos de MS-03. |
 | Diferenciación comercial como hipótesis | Sección 9 y posicionamiento del README. | No se afirma novedad ni validación comercial. |
 | Coherencia con backlog y registro de cambios | Sección 9, esta sección y BACKLOG.md. | Responsabilidades posteriores asignadas sin iniciar implementación. |
 
 ### Revisión del backlog
 
 - MS-02 detalla ejemplos de CSV y catálogo de errores dentro del contrato aquí fijado.
-- MS-03 prepara datos y resultados manuales para S01–S14; MS-08 verifica los mismos escenarios y las invariantes cuando exista motor.
+- MS-03 prepara datos y resultados manuales para S01–S14; MS-08 verifica los mismos escenarios y las invariantes.
 - MS-04 resuelve tecnologías, límites operativos, tratamiento de datos y diseño. Esas decisiones técnicas no se presentan como resueltas por MS-01.
 - MS-05–MS-07 implementan las reglas; MS-09–MS-11 construyen el flujo y la exportación; MS-12 verifica la entrega pública.
 - La revisión editorial es opcional; esta tarea no autoriza otra publicación en LinkedIn.
@@ -243,5 +243,6 @@ Revisión documental realizada el 2026-11-30. Completar MS-01 significa cerrar l
 | 0.2 | 2026-11-30 | Revisión MS-01: glosario, resultado observable, universo admitido, valores iniciales, fechas límite y escenarios S11–S14. No añade nuevas familias de métricas o funcionalidades. |
 | 0.3 | 2026-11-30 | MS-02: contrato CSV 0.1, catálogo de errores y ejemplos documentales. Precisa registros vacíos, UTF-8, valores literales, localización y precedencia de errores, sin implementar validación. |
 | 0.4 | 2026-12-01 | MS-04: arquitectura, decisiones tecnológicas, flujo, límites, procesamiento local y formatos de exportación. No cambia las aportaciones esperadas de S01–S14. |
+| 0.5 | 2026-12-23 | Actualización documental tras publicar v0.1.0. Estado de entrega y secciones 3, 7, 9 y 10. Sin cambios en reglas, contratos ni resultados de S01–S14. |
 
 Los cambios posteriores deben registrar motivo, secciones y escenarios afectados, y actualizar las tareas relacionadas antes de implementarse. Una ampliación de alcance requiere una decisión explícita, no queda aprobada por este registro.

@@ -1,6 +1,6 @@
 # Flujo de pantalla y bocetos
 
-Fecha: 2026-12-01. Bocetos documentales, no capturas de una aplicación existente. No se ha implementado HTML, CSS o componentes.
+Bocetos de MS-04 (2026-12-01). Representan el flujo funcional. Para ver la interfaz de v0.1.0, abre la [demostración](https://julianlopezfp.github.io/MetricScope/).
 
 ## Recorrido
 
@@ -133,7 +133,7 @@ Los errores OP muestran límite y acción conforme a [datos y exportación](DATO
 
 Controles nativos con etiquetas, estructura de encabezados y foco visible. Los estados de carga y resultado se anuncian de forma moderada; errores con resumen accesible. Las cifras llevan texto y signo, no solo color. Al abrir un detalle se conserva un camino de vuelta y el foco de teclado.
 
-A/B se apilan en pantallas estrechas. Las tablas densas pueden desplazarse horizontalmente dentro de una región identificada; no se recorta contenido ni se reduce el texto hasta hacerlo ilegible. Se verificará desde 320 px y con teclado en MS-10/MS-12. No se afirma que estos bocetos hayan pasado una prueba visual de una interfaz implementada.
+En pantallas estrechas los bloques A y B se apilan y las tablas permiten desplazamiento horizontal. Las [pruebas de resultados](../../e2e/results.spec.ts) comprueban el recorrido con teclado a 320 px.
 
 ## Correspondencia con tareas
 

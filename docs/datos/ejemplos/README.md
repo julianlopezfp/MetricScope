@@ -1,6 +1,6 @@
 # Ejemplos documentales de entrada
 
-Datos exclusivamente sintéticos. Fecha de corte común: **2026-12-10**. Periodo: **2026-11-01 a 2026-11-30**, salvo variantes de configuración indicadas abajo. Estos son ejemplos del contrato de entrada, no el dataset funcional de MS-03 ni pruebas de una aplicación existente.
+Datos exclusivamente sintéticos. Fecha de corte común: **2026-12-10**. Periodo: **2026-11-01 a 2026-11-30**, salvo variantes de configuración indicadas abajo. Las [pruebas del validador](../../../test/validate-orders.test.mjs) usan estos ejemplos del contrato de entrada. Los [escenarios de reconciliación](../escenarios/README.md) se documentan aparte.
 
 ## Archivos válidos
 
@@ -63,7 +63,7 @@ Aplicar cada variante por separado; el CSV sigue siendo válido. Si no se indica
 | C07 | Política de A = parcial. | CFG-004 | Definición A: política de devolución. |
 | C08 | Atribución de B = tienda de devolución. | CFG-004 | Definición B: atribución. |
 
-## Criterios para la validación futura
+## Criterios de validación
 
 - Aceptar los siete archivos válidos sin modificar identidades, categorías o ausencias.
 - Rechazar los 25 archivos inválidos con el código y localización indicados.
@@ -72,6 +72,6 @@ Aplicar cada variante por separado; el CSV sigue siendo válido. Si no se indica
 - No ejecutar comparaciones sobre filas restantes de un archivo rechazado.
 - Conservar el número de registro lógico frente a saltos de línea dentro de comillas.
 
-Se comprobó la lectura estructural de los válidos con el lector CSV estándar y se revisaron las expectativas contra el contrato. No se ha implementado el validador de MetricScope. El archivo invalid-utf8.csv contiene intencionadamente un byte no UTF-8; el resto son UTF-8, incluidos los ejemplos con sintaxis CSV inválida.
+Se comprobó la lectura estructural de los válidos con el lector CSV estándar y se revisaron las expectativas contra el contrato. El archivo invalid-utf8.csv contiene intencionadamente un byte no UTF-8; el resto son UTF-8, incluidos los ejemplos con sintaxis CSV inválida.
 
 Los CSV conservan sus bytes mediante `.gitattributes` para que Git no transforme CRLF o los ejemplos de codificación al clonar. No cambiar estos archivos con conversiones automáticas de formato.

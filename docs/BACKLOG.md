@@ -11,7 +11,7 @@ Estado a 2026-12-23: MS-01 a MS-04 completadas mediante documentación, datos de
 | M2 · Flujo completo | MS-09 a MS-11 | Cargar, configurar, explorar y exportar de principio a fin. |
 | M3 · MVP público | MS-12 | Demo reproducible, documentación y versión publicada. |
 
-No hay fechas comprometidas. El alcance funcional de referencia está en [MVP.md](MVP.md). La programación corresponde a fases futuras; preparar estos documentos no inicia esas tareas.
+Los cuatro hitos están cerrados. El alcance entregado se describe en la [especificación](MVP.md) y las [notas de versión](RELEASE-v0.1.0.md).
 
 ## Tareas
 
@@ -46,11 +46,11 @@ Comenzar por MS-01 → MS-02. Después pueden prepararse MS-03 y MS-04. El motor
 - Los cambios de interfaz se revisan en su flujo principal y estados relevantes.
 - No se incorporan requisitos fuera de alcance sin actualizar especificación, escenarios y tareas.
 
-## Traslado a GitHub
+## Seguimiento en GitHub
 
-Cada archivo de [tasks/](tasks/README.md) es el cuerpo de una issue y su encabezado es el título propuesto. Crear los hitos y etiquetas sugeridos, y relacionar dependencias usando los números reales asignados por GitHub. Los enlaces relativos son navegables en el repositorio; al pegar el cuerpo en una issue conviene reemplazarlos por enlaces absolutos a los archivos del repositorio.
+El [índice de tareas](tasks/README.md) enlaza cada ficha con su issue. Las fichas conservan los criterios y la evidencia de cada entrega.
 
-Los cuatro hitos y las doce issues ya están creados. Consulta los enlaces en el índice de tareas. MS-01 tiene evidencia de revisión en la sección 10 de la especificación. MS-02 incorpora el [contrato CSV, catálogo y ejemplos](datos/CONTRATO-CSV.md); MS-03 incorpora los [datos sintéticos S01–S14 y sus expectativas](datos/escenarios/README.md); MS-04 aporta el [diseño técnico y el flujo de pantalla](arquitectura/README.md). MS-05 entrega el validador, MS-06 la evaluación por pedido y MS-07 la reconciliación. MS-08 verifica el motor en GitHub Actions. MS-09 entrega carga y configuración. MS-10 permite explorar los resultados por pedido. MS-11 añade exportación reproducible y completa M2. MS-12 completa M3 con la demo pública y la versión v0.1.0 bajo licencia MIT.
+Los cuatro hitos y las doce issues están cerrados. MS-01 tiene evidencia de revisión en la sección 10 de la especificación. MS-02 incorpora el [contrato CSV, catálogo y ejemplos](datos/CONTRATO-CSV.md); MS-03 incorpora los [datos sintéticos S01–S14 y sus expectativas](datos/escenarios/README.md); MS-04 aporta el [diseño técnico y el flujo de pantalla](arquitectura/README.md). MS-05 entrega el validador, MS-06 la evaluación por pedido y MS-07 la reconciliación. MS-08 verifica el motor en GitHub Actions. MS-09 entrega carga y configuración. MS-10 permite explorar los resultados por pedido. MS-11 añade exportación reproducible y completa M2. MS-12 completa M3 con la demo pública y la versión v0.1.0 bajo licencia MIT.
 
 ## Comunicación del progreso
 

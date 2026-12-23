@@ -1,6 +1,6 @@
-# Tareas listas para GitHub Issues
+# Tareas completadas en v0.1.0
 
-Un archivo por tarea con título, hito, etiquetas sugeridas, dependencias y criterios de aceptación. MS-01 a MS-04 están completadas mediante documentación, datos y diseño revisados (M0); MS-05 entrega el validador, MS-06 la evaluación por pedido y MS-07 la reconciliación. MS-08 verifica el motor en GitHub Actions. MS-09 entrega carga y configuración. MS-10 permite explorar los resultados por pedido. MS-11 añade exportación reproducible y completa M2. MS-12 completa M3 con la demo pública y la versión v0.1.0 bajo licencia MIT. Las issues, hitos y etiquetas ya están creados en GitHub.
+Un archivo por tarea con título, hito, etiquetas sugeridas, dependencias y criterios de aceptación. MS-01 a MS-04 están completadas mediante documentación, datos y diseño revisados (M0); MS-05 entrega el validador, MS-06 la evaluación por pedido y MS-07 la reconciliación. MS-08 verifica el motor en GitHub Actions. MS-09 entrega carga y configuración. MS-10 permite explorar los resultados por pedido. MS-11 añade exportación reproducible y completa M2. MS-12 completa M3 con la demo pública y la versión v0.1.0 bajo licencia MIT. Las 12 issues y los cuatro hitos están cerrados. Las verificaciones y los recuentos de pruebas de cada ficha corresponden a su fecha de cierre.
 
 - [MS-01 — Publicar especificación y límites del MVP](MS-01.md) · [Issue #1](https://github.com/julianlopezfp/MetricScope/issues/1)
 - [MS-02 — Documentar contrato CSV y catálogo de errores](MS-02.md) · [Issue #2](https://github.com/julianlopezfp/MetricScope/issues/2)

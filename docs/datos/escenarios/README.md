@@ -1,8 +1,8 @@
 # Datos sintéticos y resultados esperados S01–S14
 
-Fecha de revisión: **2026-12-01**. Entrega documental de [MS-03](../../tasks/MS-03.md). Referencias: [MVP 0.3](../../MVP.md), [contrato CSV 0.1](../CONTRATO-CSV.md) y [catálogo de errores](../ERRORES.md).
+Entrega original: **2026-12-01**. Entrega documental de [MS-03](../../tasks/MS-03.md). Referencias: [MVP vigente](../../MVP.md), [contrato CSV 0.1](../CONTRATO-CSV.md) y [catálogo de errores](../ERRORES.md).
 
-Todos los identificadores, fechas, canales y tiendas son inventados para estos ejemplos. No se han importado datos de clientes, comercios o personas. Los CSV de esta carpeta y sus expectativas son material de referencia para el futuro motor; todavía no hay una aplicación ni pruebas del producto ejecutadas.
+Todos los identificadores, fechas, canales y tiendas son sintéticos. Las [pruebas del motor](../../../test/) usan estos datos y los resultados esperados de MS-03.
 
 ## Organización y alcance
 
@@ -18,7 +18,7 @@ Cada caso aceptado contiene:
 
 Cada caso rechazado contiene entrada, configuración, explicación y `esperado-errores.json`. No contiene un detalle de aportaciones ni totales: comparar esos archivos debe bloquearse. `comparison: null` significa que no hay resultado válido, no que los totales sean cero.
 
-El [índice JSON](indice.json) permite localizar todos los casos y sus resultados principales. Su formato de referencia **no es el formato final de configuración o exportación de la aplicación**. No tiene versión del motor porque todavía no existe; esa decisión pertenece a MS-04/MS-11. No se añaden columnas de diagnóstico a los archivos de entrada.
+El [índice JSON](indice.json) permite localizar todos los casos y sus resultados principales. Su formato de referencia **no es el formato final de configuración o exportación de la aplicación**. Las referencias son independientes de la versión del motor. El [JSON de exportación](../../arquitectura/DATOS-Y-EXPORTACION.md) sí identifica la versión y la revisión del motor. No se añaden columnas de diagnóstico a los archivos de entrada.
 
 ## Configuración explícita
 
@@ -70,7 +70,7 @@ En el resumen, `categories` contiene la unión de las categorías del detalle, i
 
 ## Cómo se fijaron los resultados
 
-Las operaciones se diseñaron por casos de negocio y se anotaron explícitamente sus condiciones y aportaciones. Para S02 se expandieron tres bloques homogéneos ya definidos: 103 coincidencias, 12 devoluciones y 5 pendientes. No se ha implementado una función que reciba fechas y políticas y devuelva una métrica para producir estas expectativas.
+Las operaciones se diseñaron por casos de negocio y se anotaron explícitamente sus condiciones y aportaciones. Para S02 se expandieron tres bloques homogéneos ya definidos: 103 coincidencias, 12 devoluciones y 5 pendientes. Las expectativas se fijaron antes de programar el motor.
 
 La preparación de los archivos se asistió con herramientas de escritura y comprobación estructural. Las sumas del resumen se obtienen de las aportaciones ya anotadas y se contrastan con los totales fijados en el diseño. Eso ayuda a detectar errores de transcripción, pero no sustituye la revisión razonada de cada caso ni demuestra que exista un motor correcto.
 
@@ -104,8 +104,8 @@ Los rangos no se solapan y cubren 120 identificadores. A = 103 + 12 + 5 = 120. B
 
 Se revisaron cabeceras, identidades, enlaces y formato de los archivos. Para los casos aceptados se contrastaron sumas del detalle con resumen, grupos excluyentes, poblaciones, categorías y matriz de traslados. Los diagnósticos de los rechazados se contrastaron con el catálogo, con registro y línea explícitos. Los CSV conservan sus bytes mediante `.gitattributes`.
 
-MS-05/MS-08 deberán ejecutar la futura validación y reconciliación contra estas referencias, incluyendo errores. No deben regenerar automáticamente las expectativas a partir del mismo motor que se está comprobando. Un cambio de política requiere revisar primero la especificación, el razonamiento y los resultados afectados.
+Para ejecutar la validación y la reconciliación, usa `pnpm test` desde la raíz tras [instalar las dependencias](../../../README.md). Si cambia una regla, revisa primero la especificación y el razonamiento de los casos afectados. Evita regenerar las expectativas con el propio motor.
 
-MS-04 sigue pendiente. No se ha programado una aplicación, un validador o una suite de pruebas, ni se ha publicado nada en LinkedIn.
+Consulta el [registro de verificación](VERIFICACION.md) para distinguir la revisión manual de las pruebas automatizadas.
 
 El detalle de las comprobaciones y sus límites está en [VERIFICACION.md](VERIFICACION.md).

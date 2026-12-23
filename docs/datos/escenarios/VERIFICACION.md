@@ -1,6 +1,6 @@
 # Revisión de las referencias de MS-03
 
-Fecha: 2026-12-01. Resultado: **referencias documentales coherentes**. No constituye una prueba del futuro motor de MetricScope.
+Fecha: 2026-12-01. Resultado: **referencias documentales coherentes**. Esta revisión manual precedió a la implementación del motor.
 
 ## Alcance revisado
 
@@ -36,6 +36,6 @@ Se usaron herramientas de lectura de archivos, CSV/JSON estándar y comprobacion
 
 La coherencia interna no demuestra por sí sola corrección semántica. Por eso cada caso mantiene el razonamiento en lenguaje natural y las expectativas se fijaron antes de cualquier motor; no se derivan de una ejecución de este.
 
-## Pendientes
+## Verificación automatizada posterior
 
-MS-04 decide arquitectura y formatos definitivos. MS-05–MS-08 implementarán y comprobarán el comportamiento contra estas referencias. Ninguna de esas tareas se considera completada por esta entrega. No hay publicación nueva en LinkedIn.
+[MS-08](../../tasks/MS-08.md) verificó las 19 variantes. Los cinco casos rechazados deben bloquear la comparación. Los 14 aceptados permiten comprobar las [aportaciones individuales](../../../test/evaluate-orders.test.mjs) y la [reconciliación](../../../test/reconcile-orders.test.mjs). Las [pruebas de exportación](../../../test/export.test.mjs) comprueban los archivos descargables.

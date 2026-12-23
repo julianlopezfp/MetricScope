@@ -1,6 +1,6 @@
 # Plan de publicaciones de MetricScope
 
-Fecha de referencia: 2026-11-29. Estado: planificación editorial por avances, sin fechas comprometidas.
+Actualizado el 2026-12-23. La serie de lanzamiento se cerró con seis publicaciones. P06 queda condicionada a recibir comentarios concretos de usuarios.
 
 ## Objetivo y cadencia
 
@@ -8,11 +8,18 @@ Compartir decisiones, avances verificables y aprendizajes del proyecto. Publicar
 
 Ajustar la frecuencia después de las primeras tres o cuatro publicaciones. No se fija día u hora ni se crean recordatorios o publicaciones programadas.
 
-## Presentación ya publicada
+## Historial de publicaciones
 
-La presentación del problema, el alcance del MVP y su estado de planificación está [publicada en LinkedIn](https://www.linkedin.com/feed/update/urn:li:activity:7532882881128366080/). Es la única publicación realizada en este plan. No repetir inmediatamente otra descripción general del alcance.
+| Fecha | Hito y tema | Publicación en LinkedIn |
+|---|---|---|
+| 2026-11-29 | Presentación | [Problema y alcance del MVP](https://www.linkedin.com/feed/update/urn:li:activity:7532882881128366080/) |
+| 2026-12-01 | M0 · P01 y P02 | [Un pedido con dos motivos y una sola salida](https://www.linkedin.com/feed/update/urn:li:activity:7533481463619436544/) |
+| 2026-12-08 | M1 · P03 | [Motor verificado y ejemplo de 120 a 103 pedidos](https://www.linkedin.com/feed/update/urn:li:activity:7536026027555229696/) |
+| 2026-12-14 | M2 · P04 · MS-10 | [Exploración del detalle por pedido](https://www.linkedin.com/feed/update/urn:li:activity:7538201483326947328/) |
+| 2026-12-22 | M2 · P04 · MS-11 | [Trazabilidad y reproducción de una comparación](https://www.linkedin.com/feed/update/urn:li:activity:7541177162763046914/) |
+| 2026-12-23 | M3 · P05 | [Lanzamiento de v0.1.0 con vídeo de la aplicación](https://www.linkedin.com/feed/update/urn:li:activity:7541583967423037440/) |
 
-## Próximas publicaciones candidatas
+## Plan original y trazabilidad
 
 | ID | Momento o condición | Tema | Evidencia necesaria | Hito y tareas |
 |---|---|---|---|---|
@@ -21,9 +28,9 @@ La presentación del problema, el alcance del MVP y su estado de planificación 
 | P03 | Motor verificado | Explicar varios motivos sin contar dos veces un pedido. | Ejemplo reproducible y pruebas superadas, incluyendo solapamiento y compensación. | [M1](https://github.com/julianlopezfp/MetricScope/milestone/2): [MS-05 / #5](https://github.com/julianlopezfp/MetricScope/issues/5), [MS-06 / #6](https://github.com/julianlopezfp/MetricScope/issues/6), [MS-07 / #7](https://github.com/julianlopezfp/MetricScope/issues/7), [MS-08 / #8](https://github.com/julianlopezfp/MetricScope/issues/8). |
 | P04 | Flujo completo disponible | Del total discrepante al pedido que lo explica. | Captura o vídeo breve de la aplicación real y exportación comprobada. | [M2](https://github.com/julianlopezfp/MetricScope/milestone/3): [MS-09 / #9](https://github.com/julianlopezfp/MetricScope/issues/9), [MS-10 / #10](https://github.com/julianlopezfp/MetricScope/issues/10), [MS-11 / #11](https://github.com/julianlopezfp/MetricScope/issues/11). |
 | P05 | MVP publicado y reproducible | Qué funciona, cómo probarlo y cuáles son sus límites. | Demo, versión etiquetada, instrucciones y repositorio. | [M3](https://github.com/julianlopezfp/MetricScope/milestone/4): [MS-12 / #12](https://github.com/julianlopezfp/MetricScope/issues/12). |
-| P06 | Feedback suficiente de posibles usuarios | Qué supuestos se confirmaron y qué cambiaríamos. | Observaciones concretas; permiso si se identifica a alguien. | Posterior al MVP; sin hito ni issue de implementación asignados por ahora. |
+| P06 | Feedback suficiente de posibles usuarios | Qué supuestos se confirmaron y qué cambiaría. | Observaciones concretas; permiso si se identifica a alguien. | Posterior al MVP; sin hito ni issue de implementación asignados por ahora. |
 
-P01–P06 están pendientes. Son oportunidades editoriales, no compromisos de publicar ni nuevos criterios de aceptación del software. Se pueden fusionar, posponer o descartar si repiten contenido o no aportan evidencia.
+P01 y P02 se combinaron en el cierre de M0. P04 se dividió entre exploración y exportación. La única propuesta abierta es P06, sin fecha comprometida.
 
 ## Estructura de cada publicación
 
@@ -40,7 +47,7 @@ Incluir el [repositorio](https://github.com/julianlopezfp/MetricScope) o un enla
 Revisar semanalmente si existe un avance publicable y realizar una revisión al cerrar cada hito. La revisión no implica una publicación automática y no bloquea el trabajo técnico.
 
 - ¿Qué cambió desde la última publicación?
-- ¿Qué aprendimos o qué decisión podemos explicar?
+- ¿Qué aprendí o qué decisión puedo explicar?
 - ¿Qué evidencia pública podemos enlazar o mostrar?
 - ¿Aporta algo distinto y merece una publicación?
 - ¿Refleja fielmente el estado actual?

@@ -36,7 +36,7 @@ El sistema también muestra entradas desde otros periodos, motivos solapados y r
 - [Backlog y fases](docs/BACKLOG.md): tareas, dependencias y definición de terminado.
 - [Tareas y criterios de aceptación](docs/tasks/README.md): un Markdown por tarea.
 
-- [Plan de publicaciones](docs/comunicacion/README.md): cadencia, temas, evidencia y relación con hitos e issues.
+- [Lanzamiento de v0.1.0](docs/RELEASE-v0.1.0.md) · [Historial de publicaciones y vídeo de la demo](docs/comunicacion/README.md)
 
 ## Alcance inicial
 
@@ -48,7 +48,7 @@ El sistema también muestra entradas desde otros periodos, motivos solapados y r
 
 Quedan fuera importes, ratios, devoluciones parciales, conectores, SQL libre, IA, autenticación y reconstrucción histórica.
 
-## Plan de entregas
+## Hitos completados en v0.1.0
 
 1. **M0 · Contrato del producto:** especificación, datos de referencia y decisiones de diseño.
 2. **M1 · Motor verificable:** validación, evaluación y reconciliación.

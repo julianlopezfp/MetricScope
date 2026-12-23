@@ -1,13 +1,13 @@
 # Diseño técnico y decisiones
 
-Fecha: 2026-12-01. Estado: decidido para el MVP; implementación pendiente.
+Diseño de 2026-12-01, actualizado el 2026-12-23 para v0.1.0.
 
 ## Responsabilidades
 
 ```mermaid
 flowchart TD
-  UI[Interfaz y estado de sesión] --> IO[Carga de bytes y huella]
-  IO --> W[Worker de procesamiento]
+  UI[Interfaz y estado de sesión] --> IO[Carga de bytes]
+  IO --> W[Worker de procesamiento y huella SHA-256]
   W --> CSV[Adaptador CSV y posiciones]
   CSV --> V[Validación de datos y configuración]
   V --> E[Evaluación A y B por pedido]
@@ -38,9 +38,9 @@ El núcleo tiene funciones deterministas y sin efectos externos. La evaluación 
 
 ## Estados y concurrencia
 
-Estados previstos: sin archivo, leyendo, inválido, listo para comparar, comparando, resultado vigente y fallo operativo. Cambiar archivo, corte, periodo o reglas invalida el resultado y deshabilita su exportación hasta volver a comparar. Cambiar solo el grupo o página consultados no invalida el resultado.
+Estados del flujo: sin archivo, leyendo, inválido, listo para comparar, comparando, resultado vigente y fallo operativo. Cambiar archivo, corte, periodo o reglas invalida el resultado y deshabilita su exportación hasta volver a comparar. Cambiar solo el grupo o página consultados no invalida el resultado.
 
-Cada trabajo tiene un identificador de ejecución. La UI descarta respuestas de trabajos sustituidos. Un único worker se encarga de decodificación, parsing, validación, evaluación y reconciliación; se termina y reemplaza al cancelar/cambiar archivo o agotar el tiempo. Los bytes se transfieren sin copias innecesarias; la huella se obtiene antes de liberar su referencia. La UI no muestra un resultado de una configuración anterior como si fuera actual.
+La interfaz identifica cada trabajo por su instancia de worker. La UI descarta respuestas de trabajos sustituidos. Un único worker se encarga de decodificación, parsing, validación, evaluación y reconciliación; se termina y reemplaza al cancelar/cambiar archivo o agotar el tiempo. Los bytes se transfieren sin copias innecesarias; la huella se obtiene antes de liberar su referencia. La UI no muestra un resultado de una configuración anterior como si fuera actual.
 
 ## Registro de decisiones
 
@@ -50,19 +50,19 @@ Cada trabajo tiene un identificador de ejecución. La UI descarta respuestas de 
 | D02 | TypeScript en modo estricto, React y Vite; CSS propio sencillo. | Compartir tipos entre interfaz y núcleo y construir controles semánticos. JavaScript sin tipos reduce herramientas, pero hace menos explícitos resultados y estados. Next.js/SSR no aporta una necesidad actual. |
 | D03 | csv-parse, distribución Browser ESM, tras un adaptador estricto. | Reutilizar parsing documentado y mantener semántica y posiciones bajo control. No escribir un parser CSV completo propio. Papa Parse es alternativa viable; no se elige porque primero se prioriza el contrato estricto y los diagnósticos de csv-parse. Ninguna biblioteca se considera conforme sin ejecutar los ejemplos. |
 | D04 | Núcleo TypeScript en worker; sin DuckDB ni pandas. | El cálculo es lineal por pedido y no requiere consultas SQL o joins. DuckDB-Wasm permite SQL local, pero suma motor y límites de memoria sin necesidad actual. |
-| D05 | Vitest para núcleo y adaptadores; Playwright para recorridos esenciales. | Las 19 variantes serán referencias independientes, sin regenerar expectativas con el código probado. Pruebas exclusivamente visuales no garantizan aritmética. No se crea una suite en esta tarea. |
+| D05 | Node.js 24 con `node:test` para el núcleo y Playwright para Chromium. | El ejecutor integrado cubre las [pruebas del motor](../../test/) sin instalar Vitest. Las 19 variantes conservan expectativas independientes. Los [recorridos de navegador](../../e2e/) comprueban la interacción. |
 | D06 | GitHub Pages para demo estática; ejecución local mediante Vite. | Aprovechar el repositorio público, sin servidor ni secretos. Streamlit sería rápido para análisis, pero no se elige porque el diseño adoptado procesa datos localmente. |
 | D07 | Exportación de dos archivos locales y huella de bytes originales. | Evitar almacenamiento o cuentas. No añadir importación de sesiones, enlaces compartidos o ZIP al MVP. Reproducir requiere archivo original, configuración y versión correspondiente. |
 
-React permite organizar la UI en componentes; TypeScript comprueba tipos estáticamente, no valida por sí solo un archivo de usuario. Las versiones concretas de paquetes se fijarán mediante lockfile al empezar la implementación y se comprobará su compatibilidad entonces. No se anuncian versiones instaladas que todavía no existen.
+Las versiones directas están en [package.json](../../package.json) y el árbol de dependencias en [pnpm-lock.yaml](../../pnpm-lock.yaml).
 
 ### Adaptador CSV
 
-Se utilizarán opciones equivalentes a: coma explícita, sin casteo, sin recortes, sin omitir líneas o registros vacíos, sin relajar comillas, sin comentarios. Se leerán arrays para validar cabeceras repetidas antes de mapear objetos. La cantidad de campos se diagnosticará conforme a CSV-005, sin descartar registros. El adaptador traducirá los errores de biblioteca a los códigos estables del catálogo.
+El [adaptador](../../src/validate-orders.ts) aplica estas reglas: coma explícita, sin casteo, sin recortes, sin omitir líneas o registros vacíos, sin relajar comillas, sin comentarios. Se leen arrays para validar cabeceras repetidas antes de mapear objetos. La cantidad de campos se diagnostica conforme a CSV-005, sin descartar registros. El adaptador traduce los errores de biblioteca a los códigos estables del catálogo.
 
-La decodificación UTF-8 estricta y SHA-256 se aplican sobre los bytes originales; quitar el BOM para interpretar cabecera no cambia la huella. Las posiciones deben distinguir línea física de registro lógico. Se aprovecharán metadatos y texto raw del parser, con seguimiento explícito del comienzo de registro; no se supondrá que su contador de líneas representa el inicio. Si no puede localizarse una sintaxis rota se informa la posición disponible, no una fila inventada.
+El adaptador decodifica UTF-8 en modo estricto. Para distinguir línea física y registro lógico cuenta los saltos de línea del texto original de cada registro (`raw`). La huella se calcula sobre los bytes originales, incluido el BOM si existe.
 
-MS-05 debe comprobar especialmente comillas sueltas, texto tras cierre, saltos internos, cabeceras duplicadas y registro vacío intermedio. Si la biblioteca no cumple un caso, se revisa el adaptador o esta decisión; no se relaja el contrato para aprobar el ejemplo.
+Las [pruebas de validación](../../test/validate-orders.test.mjs) cubren los ejemplos de entrada y sus diagnósticos.
 
 ## Ejecución y despliegue en MS-12
 
@@ -79,9 +79,9 @@ El flujo Engine checks valida cada cambio en main y cada pull request. Para desp
 - MS-11: correspondencia exacta pantalla/exportación y huellas con LF/CRLF/BOM.
 - MS-12: build limpio, demo, compatibilidad y tratamiento de datos comprobados.
 
-Objetivo de soporte: Chrome, Edge y Firefox de escritorio en sus versiones estables disponibles al validar la versión. Registrar entonces versiones exactas y pruebas; no se afirma compatibilidad probada hoy. El diseño debe seguir legible a 320 px y permitir teclado. Safari/móviles no tienen soporte verificado comprometido en el MVP.
+La [verificación de v0.1.0](../tasks/MS-12.md) cubre Chromium, navegación por teclado y una ventana de 320 px. No se acredita compatibilidad con otros navegadores ni dispositivos móviles reales.
 
-Los límites de tiempo/memoria y el coste de transportar el detalle desde el worker requieren medición futura. Si el máximo admitido no resulta viable, se corrige el diseño o se revisa explícitamente el límite antes de publicar, nunca se anuncia un benchmark inventado.
+Los límites de tamaño y número de pedidos se prueban en sus fronteras. El tiempo máximo de trabajo es un umbral de cancelación. No se ha establecido una garantía de rendimiento o consumo de memoria.
 
 ## Fuentes oficiales consultadas (2026-12-01)
 
@@ -91,6 +91,6 @@ Los límites de tiempo/memoria y el coste de transportar el detalle desde el wor
 - [csv-parse: distribuciones](https://csv.js.org/parse/distributions/), [opciones](https://csv.js.org/parse/options/), [metadatos](https://csv.js.org/parse/info/) y [errores](https://csv.js.org/parse/errors/).
 - [Papa Parse](https://www.papaparse.com/docs): alternativa considerada.
 - [DuckDB-Wasm](https://duckdb.org/docs/clients/wasm/overview): SQL en navegador y restricciones de memoria.
-- [Vitest](https://vitest.dev/guide/) y [Playwright](https://playwright.dev/docs/intro): herramientas elegidas para comprobaciones futuras.
+- [Vitest](https://vitest.dev/guide/) y [Playwright](https://playwright.dev/docs/intro): herramientas evaluadas en MS-04. Solo Playwright se incorporó de estas dos.
 
 Las fuentes verifican capacidades de herramientas; no prueban que MetricScope funcione ni garantizan que el adaptador cumpla el contrato.

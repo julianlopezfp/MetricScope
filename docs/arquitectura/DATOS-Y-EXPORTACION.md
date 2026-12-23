@@ -6,11 +6,11 @@ Diseño de MS-04. Exportación implementada en MS-11 el 2026-12-17.
 
 El archivo elegido se lee con las APIs del navegador y se procesa en memoria, en un worker local. No se envían su contenido, nombre, huella o configuración a un servidor. La demo y sus datos sintéticos se sirven como recursos estáticos del mismo origen. Las dependencias se empaquetan en el build, sin CDN en tiempo de ejecución, analítica, telemetría o servicios de IA.
 
-La carga inicial de la página sí requiere red y el alojamiento puede registrar las peticiones HTTP normales. No se promete anonimato ni se confunde procesamiento local con ausencia de conexión. Una revisión de red en MS-12 debe confirmar que seleccionar y comparar un CSV no genera envíos de datos. El modo sin conexión y una PWA no forman parte del alcance.
+La carga inicial de la página sí requiere red y el alojamiento puede registrar las peticiones HTTP normales. No se promete anonimato ni se confunde procesamiento local con ausencia de conexión. Las [pruebas de entrega](../../e2e/release.spec.ts) comprueban las solicitudes de red del flujo en Chromium. El modo sin conexión y una PWA no forman parte del alcance.
 
 No se guardan pedidos, resultados o configuración en localStorage, IndexedDB, cookies ni un backend. Al recargar se reinicia la sesión. Cambiar archivo descarta las referencias al anterior y termina el worker activo; no se promete borrado físico inmediato de la memoria gestionada por el navegador. Los archivos que el usuario descarga permanecen en la carpeta elegida por su navegador.
 
-La demostración usa S02 como entrada y las definiciones explícitas de su configuración. La UI ejecutará el futuro motor sobre esos datos; no mostrará el esperado-resumen.json como si fuera un resultado calculado. Los resultados esperados quedan como referencias de verificación.
+La demostración usa S02 como entrada y las definiciones explícitas de su configuración. La interfaz calcula el resultado con el mismo motor que procesa los archivos locales. Los resultados esperados quedan como referencias de verificación.
 
 ## Límites operativos adoptados
 
@@ -24,24 +24,24 @@ La demostración usa S02 como entrada y las definiciones explícitas de su confi
 
 Los máximos de bytes y registros son inclusivos. El tiempo es un mecanismo de cancelación, no una garantía de rendimiento. No se añaden límites arbitrarios de categorías o longitudes de campo: quedan acotados por los bytes y registros del archivo.
 
-La lista de errores se ordenará por fase, registro y columna de cabecera; configuración tras estructura y antes de evaluación temporal dependiente. Si una fase no permite continuar con seguridad, se informa el bloqueo sin inventar errores posteriores. Esta ordenación concreta el catálogo, no cambia el significado de sus códigos.
+El validador comprueba la estructura y después la configuración. Recorre los registros en orden de entrada. En cada uno valida los campos en orden de cabecera y después comprueba duplicados y relaciones entre fechas. Si una fase no permite continuar con seguridad, se informa el bloqueo sin inventar errores posteriores. Esta ordenación concreta el catálogo, no cambia el significado de sus códigos.
 
 ### Errores operativos
 
 | Código | Mensaje al usuario | Localización / acción |
 |---|---|---|
 | OP-001 | El archivo supera el máximo de 5 MiB (5 242 880 bytes). | Archivo y tamaño observado; elegir otro archivo. |
-| OP-002 | El archivo supera el máximo de 10 000 pedidos. No se ha calculado la comparación. | Registro 10 001 y línea inicial disponible. |
-| OP-003 | El procesamiento ha superado 10 segundos y se ha cancelado. No hay un resultado válido. | Trabajo; permitir volver a intentar o cambiar archivo. |
-| OP-004 | No se ha podido completar el procesamiento. No se ha calculado la comparación. | Fallo de lectura o worker; no exponer datos del archivo en logs remotos. |
-| OP-005 | Este navegador o contexto no permite calcular la huella SHA-256 requerida. | No comparar ni exportar sin huella; usar HTTPS o localhost y un navegador compatible. |
-| OP-006 | No se ha podido preparar la descarga. El resultado sigue disponible. | Exportación; permitir reintentar sin recalcular si el resultado sigue vigente. |
+| OP-002 | El archivo supera el máximo de 10 000 pedidos. | Registro 10 001 y línea inicial disponible. |
+| OP-003 | El procesamiento ha superado 10 segundos y se ha cancelado. | Trabajo; permitir volver a intentar o cambiar archivo. |
+| OP-004 | No se ha podido completar el procesamiento. | Fallo de lectura o worker; no exponer datos del archivo en logs remotos. |
+| OP-005 | No se puede calcular SHA-256. Usa HTTPS o localhost. | No comparar ni exportar sin huella; usar HTTPS o localhost y un navegador compatible. |
+| OP-006 | No se ha podido preparar la descarga. El resultado sigue disponible. Vuelve a intentarlo. | Exportación; permitir reintentar sin recalcular si el resultado sigue vigente. |
 
 Los códigos operativos no sustituyen CSV/VAL/DATE/CFG. Una sintaxis rota sigue siendo CSV-003 y una fecha incorrecta DATE-001. En una comparación bloqueada no se habilita exportación de resultados. La UI muestra los errores; exportar diagnósticos es una función fuera del MVP.
 
-### Comprobaciones que deberán implementarse
+### Criterios de verificación de límites
 
-Aceptar exactamente 5 242 880 bytes si el contenido es válido y rechazar un byte más. Aceptar 10 000 registros válidos y rechazar el 10 001. Comprobar archivo pequeño y truncamiento de diagnósticos, cancelación por tiempo con reloj controlado, sustitución de worker y paginación sin pérdida de detalle. Estas comprobaciones complementan MS-03: no alteran las expectativas de sus casos, que quedan por debajo de los límites.
+Las [pruebas del validador](../../test/validate-orders.test.mjs) comprueban los máximos de 5 242 880 bytes y 10 000 pedidos y el rechazo al superarlos en una unidad. La cancelación por tiempo con reloj controlado queda fuera de esta evidencia.
 
 ## Identidad y huella
 
@@ -56,8 +56,8 @@ El nombre y tamaño ayudan a reconocer un archivo, pero no son su identidad. La 
 | input_contract_version | 0.1 | Contrato CSV vigente. |
 | configuration_schema_version | 1.0.0 | Estructura de configuración del producto definida aquí. |
 | export_schema_version | 1.0.0 | Estructura de los archivos exportados. |
-| engine_version | 0.1.0 | Reglas de cálculo del motor. |
-| engine_commit | SHA Git completo incorporado al build | Revisión exacta del código que produjo el resultado. |
+| engine.version | 0.1.0 | Reglas de cálculo del motor. |
+| engine.commit | SHA Git completo o `null` si la revisión no se acredita | Revisión exacta del código que produjo el resultado. |
 
 La configuración y exportación no comparten versión con reference_format_version 0.1 de las referencias de MS-03. No se modificarán aquellas expectativas para fingir que son exportaciones actuales. MS-11 antepone los seis campos del original a las columnas de esperado-por-pedido.csv posteriores a order_id. Del resumen se omite status porque solo se exportan resultados aceptados. La configuración excluye scenario, variant y reference_format_version.
 
@@ -119,4 +119,4 @@ No se promete ejecutar versiones antiguas desde la demo pública actual; el [REA
 
 ## Fuentes de las APIs
 
-Consultadas el 2026-12-01: [SHA-256 con SubtleCrypto.digest](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest), [TextDecoder con errores fatales](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/fatal) y [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers). Son capacidades de plataforma; el comportamiento de MetricScope deberá comprobarse cuando se implemente.
+Consultadas el 2026-12-01: [SHA-256 con SubtleCrypto.digest](https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/digest), [TextDecoder con errores fatales](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/fatal) y [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API/Using_web_workers). Son capacidades de plataforma; las [pruebas de exportación](../../e2e/export.spec.ts) verifican las descargas en Chromium.

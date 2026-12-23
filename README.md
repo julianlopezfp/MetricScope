@@ -2,7 +2,7 @@
 
 Compara dos definiciones de una métrica sobre los mismos datos y explica sus diferencias con trazabilidad por pedido.
 
-[**Abrir demostración**](https://julianlopezfp.github.io/MetricScope/) · [Notas de la candidata v0.1.0](docs/RELEASE-v0.1.0.md) · [Pruebas](https://github.com/julianlopezfp/MetricScope/actions/workflows/engine.yml)
+[**Abrir demostración**](https://julianlopezfp.github.io/MetricScope/) · [Versión v0.1.0](https://github.com/julianlopezfp/MetricScope/releases/tag/v0.1.0) · [Pruebas](https://github.com/julianlopezfp/MetricScope/actions/workflows/engine.yml)
 
 ## El problema
 
@@ -68,14 +68,14 @@ Los avances se documentarán mediante tareas, decisiones y entregas verificables
 
 ## Licencia
 
-La licencia del proyecto está pendiente de elección antes de etiquetar la versión inicial. Los componentes de terceros conservan sus propios [avisos de licencia](public/THIRD_PARTY_NOTICES.txt).
+MetricScope se distribuye bajo la [licencia MIT](LICENSE). Copyright © 2026 Julián López Jiménez. Los componentes de terceros conservan sus propios [avisos de licencia](public/THIRD_PARTY_NOTICES.txt).
 
 ## Ejecución y comprobaciones
 
 Usa Git, Node.js 24 y pnpm 11.25.0. Desde una carpeta nueva ejecuta lo siguiente.
 
 ```sh
-git clone https://github.com/julianlopezfp/MetricScope.git
+git clone --branch v0.1.0 https://github.com/julianlopezfp/MetricScope.git
 cd MetricScope
 pnpm install --frozen-lockfile
 pnpm typecheck

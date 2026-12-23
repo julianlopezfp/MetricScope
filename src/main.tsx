@@ -170,7 +170,7 @@ function App() {
       {view.validation.truncated && <p>La revisión se detuvo al alcanzar 100 diagnósticos. Puede haber más.</p>}
     </section>}
     {view?.kind === 'success' && source && <Results reply={view} file={source.name} size={source.blob.size} configuration={configuration} />}
-    <footer>MetricScope · <a href="https://github.com/julianlopezfp/MetricScope">Código y documentación</a> · <a href="./THIRD_PARTY_NOTICES.txt">Créditos</a></footer>
+    <footer>MetricScope v0.1.0 · <a href="https://github.com/julianlopezfp/MetricScope/tree/v0.1.0">Código y documentación</a> · <a href="./LICENSE.txt">Licencia MIT</a> · <a href="./THIRD_PARTY_NOTICES.txt">Créditos</a></footer>
   </main>;
 }
 

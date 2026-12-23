@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 
 function revision() {
@@ -12,5 +13,12 @@ function revision() {
 
 export default defineConfig(({ command }) => ({
   base: './',
+  plugins: [{
+    name: 'metricscope-license',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({ type: 'asset', fileName: 'LICENSE.txt', source: readFileSync('LICENSE', 'utf8') });
+    },
+  }],
   define: { __ENGINE_COMMIT__: JSON.stringify(command === 'build' ? revision() : null) },
 }));
